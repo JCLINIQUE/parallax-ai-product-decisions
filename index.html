@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#125746">
+<title>Parallax · AI 产品背后的判断 ｜ 零号大坝六周实践</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142e2b;--sub:#526963;--green:#12634e;--pale:#eaf4ef;--orange:#a44521;--warm:#fdf0e6;--line:#dce4df;--paper:#f7f8f5;--panel:#fff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);scroll-padding-top:20px}
+body,h1,h2,h3,h4,p,ul{margin:0}body{line-height:1.65}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit;color:inherit}button,summary,select,label:has(input){cursor:pointer}button{border:0;background:none;padding:0}button,a,summary,textarea,select{-webkit-tap-highlight-color:transparent}button:focus-visible,summary:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #de9441;outline-offset:3px}
+button:disabled{opacity:.35;cursor:default}.ico{stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;width:19px;height:19px;flex-shrink:0;display:inline-block;vertical-align:middle}.shell{width:min(1160px,92%);margin:auto}.row,.nav,.brand,.btn,.meta,.line,.segment,.actions,.paneltop,.head,.legend,.count,.timer,.linekey{display:flex;align-items:center}.row,.actions,.count,.timer{gap:8px}.spread,.paneltop,.head,.nav{justify-content:space-between;gap:14px}
+header{background:#fff;border-bottom:1px solid var(--line)}.nav{min-height:72px}.brand{gap:10px;font-size:23px;font-weight:730;letter-spacing:-.8px;line-height:1}.brand svg{width:35px;height:35px}nav{display:flex;gap:34px;font-size:14px;color:var(--sub);font-weight:540}nav a:hover,.foot a:hover{color:var(--green);text-decoration:underline;text-underline-offset:6px}
+.btn{display:inline-flex;gap:7px;justify-content:center;font-weight:600;font-size:14px;line-height:1.3;border:1px solid #cfddd5;border-radius:10px;min-height:40px;padding:10px 15px;white-space:nowrap;background:#fff}.btn:hover:not(:disabled){background:var(--pale)}.solid{background:var(--green);color:white;border-color:var(--green);min-height:46px;padding-inline:20px;gap:13px}.solid:hover:not(:disabled){background:#0b483b}.btn .ico{width:17px;height:17px}.square{padding:10px;min-width:40px}
+.hero{margin-top:25px;background:#eaf3ed;position:relative;isolation:isolate;overflow:hidden;border-radius:22px;min-height:290px;display:flex;align-items:center}.art{position:absolute;bottom:0;right:0;width:59%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 24%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%)}.art svg{width:100%;height:auto;display:block}.cover{padding:34px 0 36px 4%;position:relative;max-width:60%}
+.eyebrow,.kicker,.num,.smallcap,.weekid,.number{font-family:var(--mono);font-weight:600;letter-spacing:1.2px;font-size:12px;color:var(--green);line-height:1.5}.eyebrow{letter-spacing:1.55px;display:flex;gap:10px;align-items:center}.eyebrow:before{content:"";height:2px;width:26px;background:var(--green)}h1{font-size:clamp(36px,3.65vw,51px);font-weight:750;letter-spacing:-1.45px;margin:11px 0 9px;line-height:1.27}.cover>p{font-size:16px;color:#385b51;max-width:505px}.cover .actions{margin-top:25px;gap:22px}.meta{gap:17px;font-size:14px;color:#325248}.meta span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.meta .ico{width:17px;height:17px}
+section{margin-top:42px}.head{margin-bottom:17px;flex-wrap:wrap}h2{font-size:26px;line-height:1.4;letter-spacing:-.6px;font-weight:700}h3{font-size:19px;letter-spacing:-.22px;line-height:1.55}h4{font-size:16px}small,.hint,.count{font-size:13px;line-height:1.6;color:var(--sub)}.sub{color:var(--sub);font-size:14px;line-height:1.75}.head .hint{margin-top:4px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px}.timepicker{gap:14px;font-size:14px;color:var(--sub)}.segment{background:#e8eee9;border-radius:11px;gap:1px;padding:4px}.segment button{padding:7px 15px;color:var(--sub);font-size:14px;line-height:1.45;border-radius:8px;font-weight:600}.segment button[aria-pressed=true]{background:var(--green);color:white;box-shadow:0 1px 4px #123e2b19}.segment button[aria-pressed=false]:hover{background:#fff9}
+.map{padding:19px 22px 0;overflow:hidden}.network{display:grid;grid-template-columns:136px repeat(6,minmax(0,1fr));position:relative}.track,.station{display:grid;grid-template-rows:39px 86px 81px;position:relative;align-items:center;text-align:center}.legend{justify-content:center;gap:5px;color:var(--sub);font-size:13px}.linekey{justify-content:center;gap:9px;font-size:15px;font-weight:650;line-height:1.35}.linekey .ico{width:20px;height:20px}.linekey small{display:block;font-size:12px;font-weight:400;margin-top:2px}.teal{color:var(--green)}.amber{color:var(--orange)}.station{border-radius:12px;transition:background .16s}.station:hover{background:#f5f8f6}.station[aria-pressed=true]{background:#f0f6f2}.weekid{color:#667c73;font-size:13px;letter-spacing:1px}.station[aria-pressed=true] .weekid{color:var(--green);font-weight:800}.stop{display:flex;align-items:center;gap:6px;flex-direction:column;position:relative;font-size:14px;font-weight:570;line-height:1.35;justify-content:center;white-space:nowrap}.stop:before{content:"";height:0;border-top:2px solid #93c8b1;position:absolute;top:17px;right:0;width:100%}.stop.test:before{top:11px;border-top:2px dashed #e4ad8e}.station:nth-child(2) .stop:before{width:50%}.station:last-child .stop:before{right:50%;width:50%}.marker{width:36px;height:36px;background:#fff;border-radius:50%;display:grid;place-items:center;position:relative;border:2px solid #60a58c;color:var(--green)}.station[aria-pressed=true] .marker,.station.done .marker{background:var(--green);color:#fff;border-color:var(--green)}.station[aria-pressed=true] .marker{box-shadow:0 0 0 5px #cde6da}.test{color:#8f492e;font-size:13px;gap:10px}.dot{width:23px;height:23px;background:#fff;border:2px solid #d7875d;border-radius:50%;position:relative;display:grid;place-items:center}.dot:after{content:"";width:7px;height:7px;background:#d37744;border-radius:50%}.station[aria-pressed=true] .dot,.done .dot{background:#cc692f;border-color:#cc692f}.station[aria-pressed=true] .dot:after,.done .dot:after{background:#fff}.progressline{border-top:1px solid var(--line);margin-top:14px;padding:15px 8px;gap:10px;display:flex;align-items:center;justify-content:space-between}.progressline .count{gap:12px}.bar{height:6px;border-radius:99px;background:#e3ede6;width:125px;overflow:hidden}.bar i{height:100%;background:var(--green);display:block;border-radius:inherit;transition:width .2s}
+#plan{margin-top:37px}.weeklabel{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.weeklabel .kicker{font-size:14px;letter-spacing:.8px;border-right:1px solid #c8d5ce;padding-right:12px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.chip{border-radius:7px;font-size:12px;font-weight:600;padding:4px 9px;background:#e8f2ec;color:#22634c}.chip:hover{background:#cfe7d9}.columns{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);gap:20px;align-items:start}.tasks{padding:23px 25px}.task{display:flex;align-items:flex-start;padding:17px 0;border-top:1px solid #e4e9e5;gap:13px}.tasks .paneltop{margin-bottom:15px}.task input{accent-color:var(--green);width:19px;height:19px;margin:3px 0 0;flex-shrink:0;cursor:pointer}.task strong{display:block;font-size:15px;line-height:1.6}.task b{font-weight:650}.task:has(input:checked) strong{text-decoration:line-through;color:#70847a}.task .sub{margin-top:4px;display:block}.task .timer{margin-left:auto;font-family:var(--mono);font-size:13px;color:#49635a;white-space:nowrap;background:#f2f5f1;line-height:22px;border-radius:5px;padding:1px 7px}.task span:nth-child(2){flex:1}.milestone{background:var(--pale);border-radius:10px;padding:15px 16px;font-size:14px;color:#244d40;line-height:1.7}.milestone b{display:block;color:var(--green);margin-bottom:4px}.stack{display:grid;gap:16px;min-width:0}.insight{padding:23px 24px;background:#fff5eb;border:1px solid #f1decb;border-radius:16px}.insight h3{margin:10px 0 8px;font-size:21px}.insight p{font-size:14px;line-height:1.76;color:#5b5045}.insight hr{margin:15px 0;border:0;border-top:1px solid #ead6c4}.insight b{font-size:13px;color:var(--orange)}.practice{padding:21px 23px}.practice p{margin:9px 0 0}.hintbox{border-left:3px solid #a3c9b7;padding-left:12px}.prompt{font-size:14px;color:#3d5950;background:#f5f7f4;line-height:1.8;padding:14px;border-radius:9px;user-select:text}.linkbtn{font-size:13px;font-weight:600;color:var(--green);display:inline-flex;gap:5px;align-items:center;background:none}.linkbtn .ico{width:15px;height:15px}.practice .linkbtn{min-height:36px}.aside-title{font-size:16px}.warmup{padding:17px 23px}.warmup[open] summary{margin-bottom:12px}.warmup p{margin-top:9px}.warmup strong{color:var(--green)}summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:620}summary::-webkit-details-marker{display:none}summary>.ico{transition:transform .18s}details[open]>summary>.ico{transform:rotate(180deg)}
+.knowledge{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.knowledge details{overflow:hidden}.knowledge summary{padding:17px 20px;min-height:78px}.knowledge summary:hover{background:#f6faf7}.number{font-size:16px;letter-spacing:0;width:39px;height:39px;display:grid;place-items:center;background:var(--pale);border-radius:11px;flex-shrink:0}.knowledge details:nth-child(n+6) .number{color:var(--orange);background:var(--warm)}.knowledge summary .sub{display:block;font-size:13px;font-weight:400;line-height:1.6}.topictext{flex:1}.knowledge summary small{font-weight:450;white-space:nowrap}.explain{padding:0 22px 20px;font-size:14px;line-height:1.8}.explain p+p{margin-top:10px}.notes{padding:23px 25px}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px;margin:20px 0 14px}.inputs label{font-size:14px;font-weight:600}textarea,select{border:1px solid #cbd9d1;border-radius:9px;background:#fff;max-width:100%}select{padding:8px 32px 8px 12px;font-size:14px}textarea{display:block;resize:vertical;width:100%;padding:12px 14px;min-height:101px;font-weight:400;font-size:15px;line-height:1.7;margin-top:6px}textarea::placeholder{color:#74867d}.foot{margin:42px 0 30px;padding:17px 0;font-size:13px;color:var(--sub);border-top:1px solid var(--line)}.booklet{display:none}.foot,.notes .paneltop,.progressline{flex-wrap:wrap}.nonvisual{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.nextday{scroll-margin-top:8px}.hero,.panel,.insight{box-shadow:0 2px 4px #29473203}
+@media(max-width:1000px){.shell{width:94%}.cover{padding-left:3%}.hero{min-height:256px}.art{width:60%}.cover>p{max-width:390px;font-size:15px}.cover .actions{gap:15px}.meta{gap:11px;font-size:13px}.network{grid-template-columns:104px repeat(6,minmax(0,1fr))}.stop{font-size:13px}.test{font-size:12px}.columns{grid-template-columns:1.3fr 1fr;gap:14px}.tasks,.practice,.insight,.notes,.warmup{padding:18px}.map{padding-inline:12px}.knowledge summary{padding:15px}.knowledge summary small{display:none}nav{gap:18px}}
+@media(max-width:790px){.shell{width:92%}.nav{min-height:62px;flex-wrap:wrap;gap:0;padding-top:13px}nav{width:100%;order:3;justify-content:space-between;margin:12px 0;font-size:14px}.brand{font-size:21px}.brand svg{width:32px;height:32px}.hero{margin-top:16px;min-height:240px}.cover{max-width:68%}.cover>p{max-width:350px}.meta{gap:9px}.meta span{gap:4px}.art{width:55%;mask-image:linear-gradient(90deg,transparent,#000 36%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 36%)}.network{grid-template-columns:1fr;gap:1px}.track,.station{grid-template-rows:auto;grid-template-columns:16% 42% 42%;min-height:52px}.track{min-height:40px}.station{min-height:53px}.linekey{font-size:14px;justify-content:flex-start;gap:8px}.linekey small{display:inline;margin-left:7px}.linekey .ico{width:17px}.stop{flex-direction:row;justify-content:flex-start;gap:9px;font-size:14px;position:relative;height:100%}.marker,.dot{height:21px;width:21px}.marker .ico{display:none}.marker:after{content:"";background:currentColor;width:7px;height:7px;border-radius:50%}.stop:before,.station:nth-child(2) .stop:before,.station:last-child .stop:before{border-top:none;border-left:2px solid #93c8b1;height:100%;width:0;left:10px;top:0}.stop.test:before{border-left:2px dashed #e4ad8e;border-top:none;left:10px;top:0}.station:nth-child(2) .stop:before{height:50%;top:50%}.station:last-child .stop:before{height:50%}.weekid{font-size:13px}.map{padding:9px 12px 0}.legend{font-size:12px}.bar{width:96px}.timepicker{gap:9px}.columns,.knowledge{grid-template-columns:1fr}.knowledge summary small{display:block}.task .timer{font-size:12px}.weeklabel{gap:8px}.weeklabel .kicker{padding-right:8px}.head{gap:10px;margin-bottom:14px}h2{font-size:23px}.paneltop{gap:10px}section,#plan{margin-top:30px}.progressline{padding:13px 2px;margin-top:9px}.eyebrow{letter-spacing:.75px;font-size:11px}}
+@media(max-width:660px){.cover{max-width:100%;padding:24px 21px 0}.hero{display:block;border-radius:17px}.art{width:100%;position:relative;margin-top:0;mask-image:linear-gradient(0deg,#000 78%,transparent 100%);-webkit-mask-image:linear-gradient(0deg,#000 78%,transparent 100%)}.art svg{width:108%;margin-left:-8%}.art svg #art-fade stop:first-child{stop-opacity:1}.cover>p{max-width:100%;font-size:15px}h1{font-size:clamp(27px,7.8vw,37px);letter-spacing:-.8px}.cover .actions{margin-top:18px;flex-wrap:wrap}.solid{min-height:42px;font-size:14px;padding:11px 14px}.meta{font-size:13px;gap:12px}.inputs{grid-template-columns:1fr}.progressline{flex-wrap:wrap;gap:4px}.head .hint{font-size:12px}.segment button{padding:8px 13px}.head .timepicker{justify-content:space-between;width:100%}.knowledge summary{gap:10px}.knowledge summary small{display:none}.notes .paneltop h3{font-size:17px}.paneltop h3{font-size:17px}.weeklabel h2{font-size:20px}.task{flex-wrap:wrap;gap:6px 9px}.task span:nth-child(2){flex-basis:72%}.task .timer{padding:0;background:none}.task strong{font-size:15px}.btn{font-size:13px}.map{padding-inline:8px}.stop{font-size:13px;gap:8px}.linekey small{font-size:11px}.legend{font-size:11px}.weekid{letter-spacing:0}.foot{margin-top:26px}.brand{font-size:21px}nav{gap:6px}.actions{gap:6px}textarea,select{font-size:16px}}
+@media(max-width:389px){.cover{padding:21px 16px 0}.timepicker{font-size:13px}.meta{font-size:12px}.meta .ico{display:none}.segment button{padding:8px 11px}.weekid{font-size:12px}.linekey small{display:none}.network .stop{font-size:12px;gap:5px}.task span:nth-child(2){flex-basis:65%}.task .timer{font-size:11px}.knowledge summary{padding:13px}nav{font-size:13px}.eyebrow{letter-spacing:.2px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@page{size:A4;margin:16mm}
+@media print{body{background:white;color:#111;line-height:1.6;font-size:11pt}.shell,header,.foot{display:none!important}.booklet{display:block}.sheet{break-before:page}.sheet:first-child{break-before:auto}.sheet h1{font-size:27pt}.sheet h2{font-size:20pt;margin:8px 0 12px}.sheet h3{font-size:13pt;margin:14px 0 5px}.sheet p{margin:5px 0}.sheet .kicker{font-size:11pt}.sheet .piece{padding:10px 0;border-bottom:1px solid #ccc;break-inside:avoid}.sheet .piece b{display:block}.sheet .sub{font-size:10pt}.sheet .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sheet .chip{color:#111;padding:0;background:none}.sheet .prompt{font-size:10pt}}
+.about{margin-top:16px}.about summary{font-size:14px;color:var(--green);padding:13px 20px;justify-content:flex-start;gap:10px}.about summary>.ico:last-child{margin-left:auto}.about summary small{font-weight:400}.abouttext{border-top:1px solid var(--line);padding:20px 24px}.abouttext h3{font-size:18px;margin-bottom:7px}.abouttext p{max-width:880px;font-size:15px;line-height:1.9}.takeaway{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:17px 0}.takeaway b{display:block;margin-bottom:4px}.takeaway p{font-size:14px;color:var(--sub)}.takeaway>div{border-left:3px solid #9ec7b6;padding-left:14px}.takeaway>div:nth-child(2){border-color:#dea480}.about+.course{margin-top:31px}.promptTop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.practice h4{line-height:1.5}.concept{margin:12px 0 0}.layer{font-weight:450;color:var(--sub);font-family:var(--mono);font-size:12px}.decisionTitle{margin-top:4px}.lede{color:var(--sub);font-size:15px;margin-top:5px}.station.done .weekid{color:var(--green)}.note-help{margin-top:6px;word-break:break-word}.outcome{margin:12px 0 0}.outcome .sub{line-height:1.7}.cover>p{max-width:440px}.hero h1{font-size:clamp(34px,3.25vw,46px)}.nav .print{gap:7px}.planshort{font-size:13px;letter-spacing:.3px}.goals{display:grid;grid-template-columns:repeat(3,1fr);margin:19px 0;gap:18px}.goals b{font-size:16px;display:block;margin-bottom:6px}.goals p{font-size:14px;color:var(--sub)}
+@media(max-width:900px){.cover>p{max-width:355px}.hero h1{font-size:34px}.eyebrow{font-size:11px;letter-spacing:.45px}}
+@media(max-width:660px){.takeaway,.goals{grid-template-columns:1fr;gap:12px}.about summary small{display:none}.abouttext{padding:17px}.cover>p{max-width:100%}.hero h1{font-size:clamp(27px,7.6vw,37px)}.eyebrow{letter-spacing:.25px;font-size:10.5px}.eyebrow:before{width:15px}.about summary{padding:14px 15px}.linekey{gap:4px}.head .actions{flex-wrap:wrap}.paneltop .hint{font-size:12px}.progressline .count{justify-content:space-between;width:100%}.progressline .bar{width:35%}.knowledge summary{flex-wrap:wrap}.knowledge .number{width:34px;height:34px}.topictext{min-width:130px}.topictext .sub{font-size:12px}.notes .actions{flex-wrap:wrap}.planshort{font-size:12px}}
+@media(min-width:661px) and (max-width:940px){
+  .art{width:53%;-webkit-mask-image:linear-gradient(90deg,transparent 1%,#000 35%);mask-image:linear-gradient(90deg,transparent 1%,#000 35%)}
+  .cover{max-width:54%}.cover>p{max-width:96%}.meta .ico{display:none}
+  .cover .actions{gap:14px}.meta{gap:10px}.solid{font-size:13px;padding:11px 14px}
+}
+@media(max-width:790px){.network .station .stop.test:before{border-left:2px dashed #e4ad8e}}
+@media(min-width:390px) and (max-width:440px){.cover .actions{gap:12px}.meta{gap:10px}.meta span{gap:3px}.meta .ico{width:14px}.cover .solid{padding-inline:12px;gap:8px}}
+@media print{.sheet .piece{padding:8px 0}.sheet p{line-height:1.55}.sheet h3{margin-top:11px}}
+</style>
+</head>
+<body>
+<header id="home"><div class="shell nav">
+<a class="brand" href="#home" aria-label="Parallax 首页"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#125746"/><path d="M7 25 15 10h5l-8 15zM15 25l8-15h5l-8 15z" fill="#eff9ee"/><circle cx="26.3" cy="22.5" r="3.1" fill="#ffb273"/></svg>Parallax</a>
+<nav aria-label="学习手册"><a href="#route">学习路线</a><a href="#plan">每周任务</a><a href="#knowledge">知识地图</a><a href="#notes">实验笔记</a></nav>
+<button id="print" class="btn print"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7h-3M6 14h12v7H6zM17 11h1"/></svg>打印全册</button>
+</div></header>
+<main class="shell">
+<div class="hero">
+<div class="cover"><div class="eyebrow">THE DECISIONS BEHIND AI PRODUCTS</div>
+<h1>AI 产品背后的判断</h1>
+<p>用六周做出一个零号大坝撤离助手。判断哪一步值得用 AI，谁来核对，又该用什么证据决定功能去留。</p>
+<div class="actions"><button class="btn solid" id="start"><span>开始第 1 周</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button><div class="meta"><span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>共 6 周</span><span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>每周 5–10 小时</span></div></div>
+</div><div class="art"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 660 290" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="art-fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".16" stop-color="white"/></linearGradient>
+    <mask id="art-blend" x="0" y="0" width="660" height="290" maskUnits="userSpaceOnUse"><path fill="url(#art-fade)" d="M0 0H660V290H0Z"/></mask>
+    <linearGradient id="art-sky" x2="0" y2="1"><stop stop-color="#eaf3ed"/><stop offset=".49" stop-color="#fbf4dc"/><stop offset="1" stop-color="#f5e2bf"/></linearGradient>
+    <linearGradient id="art-sun" x2="0" y2="1"><stop stop-color="#f78248"/><stop offset="1" stop-color="#ffbb69"/></linearGradient>
+    <linearGradient id="art-water" x2="0" y2="1"><stop stop-color="#80d3c8"/><stop offset="1" stop-color="#46aca6"/></linearGradient>
+    <linearGradient id="art-spill" x2="0" y2="1"><stop stop-color="#6dbab6"/><stop offset="1" stop-color="#e1fae9"/></linearGradient>
+    <linearGradient id="art-wall" x2=".2" y2="1"><stop stop-color="#fcf4d7"/><stop offset="1" stop-color="#99c0ae"/></linearGradient>
+    <pattern id="art-grain" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".57" fill="#154b48" opacity=".18"/><circle cx="3" cy="3" r=".54" fill="#fff9dc" opacity=".27"/></pattern>
+    <pattern id="art-hatch" width="5" height="9" patternTransform="rotate(33)" patternUnits="userSpaceOnUse"><path stroke="#113f3d" stroke-width=".65" opacity=".26" d="M1 0V9"/></pattern>
+    <path id="art-fir" fill="currentColor" d="M0-38 3-28 1-29 6-20 3-21 8-12 4-14 10-3 1-5 1 0H-1V-5L-9-3 -5-12 -8-11 -3-22 -5-20 -1-29 -3-28Z"/>
+    <g id="art-grove">
+      <use xlink:href="#art-fir" transform="translate(0 0) scale(.62 .68)"/>
+      <use xlink:href="#art-fir" transform="translate(9 0) scale(.56 .85)"/>
+      <use xlink:href="#art-fir" transform="translate(16 0) scale(.72 .48)"/>
+      <use xlink:href="#art-fir" transform="translate(25 1) scale(.77 1.14)"/>
+      <use xlink:href="#art-fir" transform="translate(33 2) scale(.94 .78)"/>
+      <use xlink:href="#art-fir" transform="translate(39 2) scale(.43 .58)"/>
+      <use xlink:href="#art-fir" transform="translate(45 2) scale(.88 .81)"/>
+    </g>
+    <g id="art-channel">
+      <path fill="#6b9588" d="M0 0H25L32 63H-4Z"/>
+      <path fill="#245d5b" d="M3 4Q12 1 22 4V24H3Z"/>
+      <path fill="url(#art-spill)" d="M3 17Q11 13 22 16 22 42 29 63L-4 65Q3 47 3 17Z"/>
+      <path fill="#eeffec" opacity=".87" d="M4 19Q4 40-3 65H6Q10 45 7 19L6 34ZM12 20 10 51 15 41 14 24 12 31ZM20 24 19 57 24 63Z"/>
+      <path fill="#fff9dc" d="M25 0H33L39 59 28 64Z"/>
+      <path fill="#4e8178" d="M25 0 28 64 23 57Z"/>
+      <path fill="#bed2b7" d="M28 64 39 59 32 32Z"/>
+    </g>
+  </defs>
+  <g mask="url(#art-blend)">
+    <path d="M0 0H660V290H0Z" fill="url(#art-sky)"/>
+    <circle cx="422" cy="68" r="40" fill="url(#art-sun)"/>
+    <g fill="#fffaf0">
+      <path d="M87 70H226L206 66H179Q171 54 159 58Q140 34 119 58L106 61Z"/>
+      <path d="M459 61H625L588 57H558Q553 49 540 51Q522 30 501 50Q484 48 479 57Z"/>
+      <path d="M323 76H415L386 74 377 70 366 71Q352 61 339 73Z"/>
+    </g>
+    <path stroke="#386a62" stroke-width="1.5" stroke-linecap="round" d="M324 43Q331 41 334 47Q337 40 343 40M351 31Q355 30 358 34Q360 30 365 30M354 53Q357 52 360 55Q362 51 366 51"/>
+    <path fill="#b8d8cb" d="M0 84 84 65 150 90 186 69 208 76 243 54 253 56 276 34 293 48 299 48 337 76 350 81 373 90 395 79 406 86 438 65 454 79 470 78 482 84 517 67 548 78 569 73 602 51 639 62 660 52V164H0Z"/>
+    <path fill="#85bcb2" d="M276 34 293 48 299 48 337 76 369 92 312 87 286 67 295 81 274 64 250 81ZM438 65 454 79 470 78 494 90 462 97 441 80 433 86ZM602 51 635 62 660 52V95L594 93 606 71 590 67Z"/>
+    <path fill="#ecf2dd" d="M231 65 243 54 253 56 276 34 293 48 299 48 317 62 298 55 285 55 278 45 266 63 268 50 251 63 244 59ZM416 80 438 65 454 79 438 73 432 79 431 75Z"/>
+    <path fill="#6caba6" d="M0 99 78 75 120 84 144 97 178 90 188 93 221 79 244 87 263 99 291 96 348 113 400 94 421 98 444 91 463 94 497 108 530 85 560 92 627 69 660 70V145H0Z"/>
+    <path fill="#4e918d" d="M0 84 65 69 103 84 113 79 144 88 160 97 186 100 222 116 269 114 296 121 347 127 367 133 399 126 431 120 458 111 487 114 499 108 542 95 597 103 652 81 660 84V158H0Z"/>
+    <path fill="#acdee0" d="M201 128 324 127 376 131 432 126 550 122V169H201Z"/>
+    <path stroke="#eff9db" stroke-width="1.5" d="M307 132H345M375 137H414M395 134H423M343 144H381M292 138H320M432 131H456"/>
+    <path fill="#376e69" d="M0 98 93 86 121 96 158 100 180 111 213 117 223 126 273 131 290 138 316 146 208 164H0ZM407 139 447 128 451 122 474 118 490 104 510 101 537 91 582 104 531 162Z"/>
+    <g color="#376e69">
+      <use xlink:href="#art-grove" transform="translate(158 107) scale(.77 .48)"/>
+      <use xlink:href="#art-grove" transform="translate(191 118) scale(.72 .43)"/>
+      <use xlink:href="#art-grove" transform="translate(480 119) scale(.55 .55)"/>
+      <use xlink:href="#art-grove" transform="translate(506 107) scale(.67 .52)"/>
+    </g>
+    <path fill="url(#art-water)" d="M0 184H660V290H0Z"/>
+    <path fill="#297c78" d="M111 231Q281 209 375 233L329 235 297 234 243 242 307 244 243 249 169 243ZM660 198 426 217 392 229 451 226 402 233 558 244Z"/>
+    <path fill="url(#art-wall)" d="M206 133Q344 182 517 128L545 192Q367 253 185 204Z"/>
+    <path fill="#679d91" d="M206 133Q281 158 335 156L308 169 289 167 262 221 185 204ZM463 144 495 137 529 199 479 210Z"/>
+    <path fill="url(#art-hatch)" d="M206 133 298 155 262 221 185 204ZM462 142 495 137 529 199 479 210Z"/>
+    <path fill="#e9edd1" d="M245 150 256 152 251 207 237 215ZM273 155 287 158 281 217 265 216ZM430 154 444 151 459 212 442 215ZM464 145 483 140 506 198 478 204Z"/>
+    <path fill="#4a7c75" d="M245 150 237 215 224 211ZM273 155 265 216 253 211ZM430 154 442 215 433 213ZM464 145 478 204 469 208Z"/>
+    <use xlink:href="#art-channel" transform="translate(292 158) rotate(4)"/>
+    <use xlink:href="#art-channel" transform="translate(325 160)"/>
+    <use xlink:href="#art-channel" transform="translate(358 160) rotate(-3)"/>
+    <use xlink:href="#art-channel" transform="translate(391 158) rotate(-6)"/>
+    <path d="M205 130Q344 176 517 125L517 135Q344 189 205 141Z" fill="#326360"/>
+    <path d="M205 128Q344 174 517 123L517 130Q344 182 205 135Z" fill="#fff3cb"/>
+    <path stroke="#749588" stroke-width="2" d="M205 132Q344 178 517 127"/>
+    <path stroke="#335953" stroke-width="1.2" stroke-dasharray="1.4 7" d="M205 126Q344 171 517 121"/>
+    <path stroke="#335953" d="M205 124Q344 169 517 119"/>
+    <g transform="translate(269 120)">
+      <path fill="#fff0ca" d="M-8 0H9V27H-8Z"/>
+      <path fill="#62998e" d="M-15-4-8 0V27L-15 23Z"/>
+      <path fill="#1f5651" d="M-10-1V6H12V-2ZM0-5V-18H1V-5ZM-5 14H4V23H-5Z"/>
+      <path fill="#f9de9f" d="M-18-8H6L14-2H-11Z"/>
+      <path fill="#3f716c" d="M-18-8-11-2V6L-18 2Z"/>
+      <path stroke="#ffefd3" d="M-4-1V6M2-1V6M8-1V6"/>
+    </g>
+    <path fill="#e8f8e5" d="M264 225Q269 219 279 220Q293 206 306 218Q311 213 321 219Q332 208 348 217Q361 211 370 218Q376 209 388 216Q396 209 405 215Q413 202 427 213Q438 211 446 218L411 222 364 222 407 224 347 227 316 224Z"/>
+    <path fill="#bde5cf" d="M257 230 318 229 368 234 324 233ZM316 239 398 235 369 241ZM303 250 380 244 401 246 460 245 396 250ZM264 271 329 268 366 273ZM215 258 270 255 315 260Z"/>
+    <path stroke="#d8f2db" stroke-width="1.6" d="M315 247H350M242 252H281M272 266H316M324 277H360M369 231H404M381 255H435M232 285H276"/>
+    <path fill="#3c7e6e" d="M660 81 636 78 604 91 571 95 554 103 539 125 506 132 496 157 472 171 468 196 448 204 445 213 413 218 450 222 523 215 660 205Z"/>
+    <path fill="#93b885" d="M461 202 485 187 490 174 526 159 530 144 564 128 584 111 625 105 645 89 660 85 660 80 636 78 604 91 571 95 554 103 539 125 506 132 496 157 472 171 468 196Z"/>
+    <path fill="#2b655f" d="M637 95 585 130 532 141 515 167 494 178 502 201 462 210 517 205 551 171 615 168 660 144Z"/>
+    <path fill="#2b6961" d="M0 117 97 90 129 108 158 121 196 128 216 152 213 174 230 181 241 208 268 214 274 223 211 230 110 206 0 210Z"/>
+    <path fill="#90b57f" d="M86 123 122 104 158 121 196 128 216 152 213 174 231 181 241 208 268 214 274 223 221 208 183 162 179 144Z"/>
+    <path fill="#4c8a74" d="M128 138 183 152 201 166 216 193 258 218 192 197Z"/>
+    <path stroke="#235951" stroke-width="2" d="M578 96V57"/>
+    <circle cx="578" cy="57" r="2" fill="#22534b"/>
+    <path fill="#f5793f" d="M579 58C590 53 596 66 611 61L603 70 611 78C598 83 593 69 579 74Z"/>
+    <path stroke="#ffeca9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3.3 5" d="M636 194C603 174 549 194 550 170S637 148 613 131 530 142 548 121L578 96"/>
+    <g color="#245d55">
+      <use xlink:href="#art-grove" transform="translate(88 134) scale(1.1 1.14)"/>
+      <use xlink:href="#art-grove" transform="translate(140 141) scale(.83 .82)"/>
+      <use xlink:href="#art-grove" transform="translate(177 164) scale(.52 .72)"/>
+      <use xlink:href="#art-grove" transform="translate(611 103) scale(.93 1.34)"/>
+      <use xlink:href="#art-grove" transform="translate(500 151) scale(.67 .66)"/>
+    </g>
+    <path fill="#205c53" d="M0 146Q113 114 180 175L206 216 231 228 229 240 199 251 246 265 291 279 319 290H0ZM660 130 611 163 569 194 492 213 479 223 429 234 455 244 376 268 350 290H660Z"/>
+    <path fill="#428367" d="M350 290 376 268 455 244 429 234 488 223 506 213 571 194 533 215 476 235 526 232 467 256 416 269 384 290ZM164 246 186 250 185 257 249 275 281 290H319L291 279 246 265 199 251 229 240Z"/>
+    <g color="#144c46">
+      <use xlink:href="#art-grove" transform="translate(32 199) scale(1.82 1.97)"/>
+      <use xlink:href="#art-grove" transform="translate(114 216) scale(1.3 1.28)"/>
+      <use xlink:href="#art-grove" transform="translate(155 241) scale(1.22 1.23)"/>
+      <use xlink:href="#art-grove" transform="translate(534 224) scale(1.31 1.25)"/>
+      <use xlink:href="#art-grove" transform="translate(596 199) scale(1.6 2.4)"/>
+      <use xlink:href="#art-grove" transform="translate(467 260) scale(1.41 1.13)"/>
+    </g>
+    <path fill="#144c46" d="M660 147 587 194 522 227 475 255 442 261 407 290H660ZM0 182 102 175 144 212 194 240 164 246 236 279 261 290H0Z"/>
+    <path fill="#103e39" d="M0 215 102 199 145 242 209 290H0ZM469 290 541 252 617 222 660 174V290Z"/>
+    <g color="#103e39">
+      <use xlink:href="#art-fir" transform="translate(100 247) scale(3 3.6)"/>
+      <use xlink:href="#art-fir" transform="translate(124 265) scale(2.2 2.6)"/>
+      <use xlink:href="#art-fir" transform="translate(160 283) scale(2.1)"/>
+      <use xlink:href="#art-grove" transform="translate(530 292) scale(2.7 2.3)"/>
+      <use xlink:href="#art-fir" transform="translate(641 264) scale(3 4.3)"/>
+    </g>
+    <path fill="url(#art-grain)" d="M0 0H660V290H0Z" opacity=".69"/>
+  </g>
+</svg>
+</div>
+</div>
+<details class="panel about" id="readme"><summary><span class="row"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="7" width="15" height="14" rx="2"/><path d="M3 16V5a2 2 0 0 1 2-2h12M10 11h7m-7 5h4"/></svg> 课程说明 · 学完能带走什么</span><small>一个可试用的原型、六份决策记录、一组评测样本</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
+<div class="abouttext">
+<h3>Parallax · The Decisions Behind AI Products</h3>
+<p>Parallax 意为「视差」。同一张地图，模型看见一个出口图标，玩家想知道这里能否撤离。两者之间还缺什么证据？谁来核对？如果时间紧，页面应该让你先做什么？这些都是 AI 产品需要回答的问题。</p>
+<div class="takeaway">
+<div><b>01　做出一个能试用的原型</b><p>把攻略压缩成路口卡片，在手机上查路、更新位置、算百万差额。5 小时档允许手填，时间充裕再做自动预填和离线安装。</p></div>
+<div><b>02　写下六份产品决定</b><p>每周回答一道真实的取舍题。说清用户卡在哪一步、有哪些办法、为何采用其中一种，以及什么证据会让你改主意。</p></div>
+<div><b>03　积累可重复的评测样本</b><p>留下有人工答案的照片、视频帧和边界条件。换模型或改功能时，重做同一组任务，检查错误、耗时和成本。</p></div>
+</div>
+<p><b>从零开始。</b> 有一部手机和一段能看清路口的视频就能做第一课。开发时可以用编程助手，每周至少亲自改一个条件，先预测，再跑一遍。遇到相同问题时，把结论迁移到别的产品。</p>
+<p class="concept"><b>换个场景试试。</b> 看见出口图标，还需核对本局开放条件。看到竞品降价，也要核对规格、券后价和时间，才能判断要不要跟价。把「看到的事实」和「可以采取的行动」分开记录。</p>
+</div></details>
+<section id="route" class="course">
+<div class="head"><div><h2>六周学习路线</h2><p class="hint">选一周，看看要做的功能和要验证的判断。</p></div>
+<div class="row timepicker"><span>每周投入</span><div class="segment" role="group" aria-label="每周学习时间"><button data-h="5">5 小时</button><button data-h="8">8 小时</button><button data-h="10">10 小时</button></div></div></div>
+<div class="panel map">
+<div class="network" id="rail"><div class="track"><div class="legend">周次</div><div class="linekey teal"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M8 18h9a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9"/></svg><span>明线<small>做产品</small></span></div><div class="linekey amber"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6L4 19a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2L14 9V3M7 14h10"/></svg><span>暗线<small>做实验</small></span></div></div></div>
+<div class="progressline"><div class="hint" id="duration"></div><div class="count"><span aria-live="polite" id="complete"></span><span class="bar"><i id="bar"></i></span></div></div>
+</div></section>
+<section id="plan" tabindex="-1" aria-labelledby="title-week">
+<div class="head"><div class="weeklabel"><span class="kicker" id="wbadge"></span><h2 id="title-week"></h2></div>
+<div class="actions"><button class="btn square" id="previous" aria-label="上一周"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button id="next" class="btn">下一周 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+<div class="columns">
+<div class="panel tasks">
+<div class="paneltop"><h3 id="worktitle"></h3><span class="hint" id="workcount"></span></div>
+<div id="todos"></div><div class="milestone"><b class="row"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4m0 0c6-5 8 5 15 0v10c-7 5-9-5-15 0"/></svg>本周验收</b><span id="check"></span></div>
+</div>
+<div class="stack">
+<div class="insight"><div class="row amber planshort"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18c0-4-4-5-4-9a7 7 0 0 1 14 0c0 4-4 5-4 9zm1 3h4"/></svg>本周产品判断</div>
+<h3 id="decisionTitle"></h3><p id="decisionQ"></p><hr>
+<b>可以尝试的取舍</b><p id="decisionEx"></p></div>
+<details open class="panel warmup" id="first"><summary>第 0 课 + 第 1 课 · 第一小时 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
+<p class="sub"><strong>15 分钟</strong>　遮住三份旧回答的模型名。各选一条建议，写下什么证据会让你改变判断。手边没有旧回答，就预测这次谁会漏掉转向。</p>
+<p class="sub"><strong>10 分钟</strong>　选一段 60–90 秒的连续攻略，自己标出两个路口、时间与方向。</p>
+<p class="sub"><strong>15 分钟</strong>　将相同的带时间关键帧和字幕，配上本周提示词，交给三个助手。只有一个助手也可以先独立核对。</p>
+<p class="sub"><strong>10 分钟</strong>　隐藏平台名，对照原片找错，把核实过的内容写成两张卡。</p>
+<p class="sub"><strong>10 分钟</strong>　在每个转向前暂停回放，只看卡片选方向，再播放核对。</p></details>
+<div class="panel practice">
+<h4 class="row"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6L4 19a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2L14 9V3M7 14h10"/></svg> 暗线实验</h4><h3 class="decisionTitle" id="experiment"></h3>
+<p class="sub" id="method"></p><p class="sub hintbox" id="example"></p>
+<div class="promptTop" style="margin-top:16px"><h4>本周练习提示词</h4><button class="linkbtn" id="copy"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1"/></svg><span>复制</span></button></div><p class="prompt" id="prompt"></p>
+<div class="chips" id="layers"></div>
+</div></div></div></section>
+<section id="knowledge"><div class="head"><div><h2>八层知识地图</h2><p class="hint">按问题查概念。L6 和 L7 每周都用，L8 留给下一轮。</p></div></div>
+<div class="knowledge" id="library"></div></section>
+<section id="notes"><div class="head"><div><h2>实验笔记</h2><p class="hint">先写预测，再看结果。每周留下一条能解释给别人听的产品决定。</p></div><button class="btn" id="save"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>导出六周笔记</button></div>
+<div class="panel notes"><div class="paneltop"><h3 id="noteheading"></h3><select id="noteweek" aria-label="笔记周次"></select></div>
+<div class="inputs" id="fields"></div>
+<p id="notice" class="hint note-help" role="status"></p></div></section>
+<footer class="row spread foot"><span>Parallax　 /　01　零号大坝 · 百万撤离助手</span><a href="#home">回到顶部　↑</a></footer>
+</main><div class="booklet" id="booklet"></div><noscript>请用允许 JavaScript 的浏览器打开本地 HTML，查看六周任务和交互式路线图。</noscript>
+<script>
+(function(weeks,dec,knowledge,icons){
+'use strict';
+const $=id=>document.getElementById(id);
+const ico=key=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${icons[key]}</svg>`;
+const pad=x=>String(x).padStart(2,'0');
+const storeKey='parallax.dam.01.v1';
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(storeKey))||{}}catch(e){}
+let week=Number.isInteger(saved.week)&&weeks[saved.week]?saved.week:0;
+let hours=[5,8,10].includes(saved.hours)?saved.hours:8;
+const completed=new Set((Array.isArray(saved.checked)?saved.checked:[]).filter(x=>/^[0-5]-[0-5]$/.test(x)));
+const notes=weeks.map((w,i)=>[0,1,2,3].map(j=>typeof saved.notes?.[i]?.[j]==='string'?saved.notes[i][j]:''));
+const stages=['概念','动手','试用','复盘','拓展','深挖'];
+const time=[1,2,1,1,3,2];
+const fields=[['我的预测','做之前我认为哪种方法更好？出现什么结果会让我改主意？'],['比较条件','用哪份素材？平台、模型和设置是什么？只改了哪一个条件？'],['证据与疑点','共试几次、错几次？哪里费时？哪些原因仍是假设？'],['产品决定','保留、修改或暂缓什么？下一次用什么样本复测？']];
+function persist(){
+  try{
+    localStorage.setItem(storeKey,JSON.stringify({week,hours,checked:Array.from(completed),notes}));
+    $('notice').textContent='进度和笔记仅保存在当前浏览器，不会上传。换设备或移动文件前，请先导出笔记。';
+  }catch(e){$('notice').textContent='当前环境无法保存到浏览器，关闭页面前请导出笔记。'}
+}
+function length(){return hours===5?4:hours===8?5:6}
+const tasks=i=>weeks[i].tasks.slice(0,length());
+function count(i){return tasks(i).filter((_,j)=>completed.has(`${i}-${j}`)).length}
+function update(){
+  let total=0,first=-1;
+  for(let i=0;i<weeks.length;i++){
+    const c=count(i),done=c===length();
+    const station=$('station'+i);
+    total+=c;
+    if(!done&&first===-1)first=i;
+    station.classList.toggle('done',done);
+    station.querySelector('.weekid').textContent=(done?'✓ ':'')+'W'+pad(i+1);
+    station.setAttribute('aria-label',`第 ${i+1} 周，${weeks[i].bright}，${weeks[i].dark}，完成 ${c} 项，共 ${length()} 项`);
+  }
+  $('complete').textContent=`已完成 ${total} / ${length()*weeks.length} 项`;
+  $('bar').style.width=(100*total/(length()*weeks.length))+'%';
+  $('start').firstElementChild.textContent=first<0?'回顾学习记录':total===0?'开始第 1 周':`继续第 ${first+1} 周`;
+  $('start').dataset.target=first;
+  $('workcount').textContent=`${count(week)} / ${length()} 项 · ${hours} 小时`;
+}
+function goto(id){
+  $(id).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+function selectNote(i){
+  $('noteweek').value=i;
+  $('noteheading').textContent=dec[i][0];
+  fields.forEach((_,j)=>$('field'+j).value=notes[i][j]);
+}
+function buildPrint(){
+  const page=(t,content)=>`<div class="sheet"><div class="kicker">PARALLAX　 /　AI 产品背后的判断　 /　${t}</div>${content}</div>`;
+  $('booklet').innerHTML=page('学习路线',`<h1>AI 产品背后的判断</h1><p>The Decisions Behind AI Products</p><p>案例 01 · 零号大坝撤离助手　｜　6 周 × ${hours} 小时　｜　共 ${hours*6} 小时</p><h3>明线做产品，暗线验证判断</h3><p>每周做出一个能试用的功能，保留一个可复现的反例。结束时交付一个手机原型、六份有证据的产品决定和一组可复测样本。</p>`+
+    weeks.map((w,i)=>`<div class="piece"><b>W${pad(i+1)}　${w.bright}　／　${w.dark}</b>${dec[i][0]}　${dec[i][1]}</div>`).join('')+
+    '<h3>第一小时 · 从一段连续视频开始</h3><p>15 分钟写预测。10 分钟选一段 60–90 秒的攻略，标两个转向。15 分钟让三个助手读相同的关键帧和字幕。10 分钟对照原片做两张卡。最后 10 分钟在转向前按暂停，凭卡片选路。</p><h3>每周实验笔记</h3><p>先写预测，列出固定条件和改变项，核对证据与疑点，最后说明产品决定。私人笔记可在网页上另行导出。</p>')+
+    weeks.map((w,i)=>page('W'+pad(i+1),`<h2>${w.name}</h2><p>${dec[i][1]}</p>${tasks(i).map(([a,b],j)=>`<div class="piece"><b>${completed.has(`${i}-${j}`)?'☑':'□'}　${a}　·　${time[j]} 小时</b><span class="sub">${b}</span></div>`).join('')}<h3>暗线实验 · ${w.q}</h3><p>${w.key}</p><h3>本周练习提示词</h3><p class="prompt">${w.prompt}</p><h3>试着做决定</h3><p class="sub">${dec[i][2]}</p><h3>验收</h3><p>${w.check}</p>`)).join('')+
+    page('知识地图',`<h2>八层知识地图</h2>`+knowledge.map(([n,w,t,a,b],i)=>`<div class="piece"><b>L${i+1}　${n}　·　${w}</b><div class="sub">${a} ${b}</div></div>`).join(''));
+}
+function render(scroll=false){
+  const w=weeks[week];
+  $('duration').textContent=`六周 ${hours*6} 小时　·　每周核心 5 小时` + (hours>=8?' ＋ 实践 3 小时':'') + (hours===10?' ＋ 实验 2 小时':'');
+  document.querySelectorAll('[data-h]').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.h===hours));
+  weeks.forEach((_,i)=>$('station'+i).setAttribute('aria-pressed',i===week));
+  $('wbadge').textContent='WEEK '+pad(week+1);
+  $('title-week').textContent=w.name;
+  $('previous').disabled=week===0;
+  $('next').innerHTML=(week===5?'写复盘':'下一周')+ico('next');
+  $('worktitle').textContent='本周任务';
+  $('todos').innerHTML=tasks(week).map(([a,b],j)=>`<label class="task"><input type="checkbox" ${completed.has(`${week}-${j}`)?'checked':''} data-j="${j}"><span><strong>${a}</strong><span class="sub">${b}</span></span><span class="timer">${stages[j]} ${time[j]}h</span></label>`).join('');
+  $('check').textContent=w.check;
+  $('decisionTitle').textContent=dec[week][0];
+  $('decisionQ').textContent=dec[week][1];
+  $('decisionEx').textContent=dec[week][2];
+  $('experiment').textContent=w.q;
+  $('example').textContent=w.example;
+  $('method').textContent=w.key;
+  $('prompt').textContent=w.prompt;
+  $('copy').querySelector('span').textContent='复制';
+  $('first').hidden=week!==0;
+  $('layers').innerHTML=w.levels.map(n=>`<button class="chip" data-l="${n}">L${n} ${knowledge[n-1][0]} ↘</button>`).join('');
+  selectNote(week);update();persist();
+  if(scroll){$('plan').focus({preventScroll:true});goto('plan')}
+}
+$('library').innerHTML=knowledge.map(([n,w,t,a,b],i)=>`<details class="panel" id="l${i+1}"><summary><span class="number">L${i+1}</span><span class="topictext">${n}<span class="sub">${t}</span></span><small>${w}</small>${ico('down')}</summary><div class="explain"><p>${a}</p><p class="hintbox">${b}</p></div></details>`).join('');
+$('rail').insertAdjacentHTML('beforeend',weeks.map((w,i)=>`<button id="station${i}" data-week="${i}" class="station" aria-controls="plan"><span class="weekid">W${pad(i+1)}</span><span class="stop"><span class="marker">${ico(w.icon)}</span>${w.bright}</span><span class="stop test"><span class="dot"></span>${w.dark}</span></button>`).join(''));
+$('noteweek').innerHTML=weeks.map((w,i)=>`<option value="${i}">第 ${i+1} 周 · ${w.topic}</option>`).join('');
+$('fields').innerHTML=fields.map(([n,p],j)=>`<label>${n}<textarea id="field${j}" data-j="${j}" rows="3" placeholder="${p}"></textarea></label>`).join('');
+$('noteweek').onchange=()=>selectNote(+$('noteweek').value);
+$('fields').oninput=e=>{notes[+$('noteweek').value][+e.target.dataset.j]=e.target.value;persist()};
+$('todos').onchange=e=>{const id=week+'-'+e.target.dataset.j;if(e.target.checked)completed.add(id);else completed.delete(id);update();persist()};
+document.querySelectorAll('[data-h]').forEach(btn=>btn.onclick=()=>{hours=+btn.dataset.h;render()});
+document.querySelectorAll('[data-week]').forEach(btn=>btn.onclick=()=>{week=+btn.dataset.week;render(true)});
+$('layers').onclick=e=>{const btn=e.target.closest('[data-l]');if(btn){const id='l'+btn.dataset.l;$(id).open=true;$(id).querySelector('summary').focus({preventScroll:true});goto(id)}};
+$('previous').onclick=()=>{if(week>0){week--;render(true)}};
+$('next').onclick=()=>{if(week<5){week++;render(true)}else{selectNote(5);goto('notes')}};
+$('start').onclick=()=>{const target=+$('start').dataset.target;if(target<0)goto('notes');else{week=target;render(true)}};
+$('copy').onclick=async()=>{
+  const note=$('copy').querySelector('span');
+  try{
+    await navigator.clipboard.writeText($('prompt').textContent);note.textContent='已复制';
+  }catch(e){
+    const r=document.createRange();r.selectNodeContents($('prompt'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);
+    let success=false;try{success=document.execCommand('copy')}catch(_){}
+    if(success)s.removeAllRanges();
+    note.textContent=success?'已复制':'已选中，请手动复制';
+  }
+};
+$('save').onclick=()=>{
+  const content=['# Parallax · AI 产品背后的判断','案例 01 · 零号大坝撤离助手',`每周 ${hours} 小时，六周共 ${hours*6} 小时`];
+  weeks.forEach((w,i)=>{
+    content.push(`## 第 ${i+1} 周 · ${w.name}`,dec[i][1],w.aim,`验收条件　${w.check}`);
+    content.push(tasks(i).map(([a],j)=>`- [${completed.has(`${i}-${j}`)?'x':' '}] ${a}`).join('\n'));
+    fields.forEach(([n],j)=>content.push(`### ${n}`,notes[i][j]||'（待填写）'));
+  });
+  const url=URL.createObjectURL(new Blob([content.join('\n\n')],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Parallax-六周实验笔记.md';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
+};
+window.addEventListener('beforeprint',buildPrint);
+$('print').onclick=()=>{buildPrint();window.print()};
+render();buildPrint();
+})([
+  {
+    "name": "把攻略变成两张地标卡",
+    "topic": "视频与证据",
+    "bright": "提取地标",
+    "dark": "核对模型回答",
+    "icon": "film",
+    "levels": [
+      1,
+      2,
+      3
+    ],
+    "aim": "看到一段视频，能把画面事实、作者意见和自己的猜测分开。",
+    "check": "在两个转向前暂停回放，只看卡片预测下一步。两处都能认出地标，并能跳回原片核实。",
+    "q": "同一段素材，三个助手都看见了什么？",
+    "key": "先写自己的答案，再让模型看图。把三个结果的名字遮住，逐项核对时间、地标和动作。工具或输入方式不同，结论就限定在这次产品配置。",
+    "tasks": [
+      [
+        "先做一次小实验",
+        "用 15 分钟对比三份旧回答，再用 45 分钟从视频里提取两个路口。没有旧回答时，先写自己的预测。"
+      ],
+      [
+        "把卡片做成手机上能看的样子",
+        "每张卡只保留一张转向前的截图、一个视觉标志、一个动作和原片时间。原片有剪辑就分段。"
+      ],
+      [
+        "隔一段时间，再用卡片认路",
+        "遮住后续画面，按卡片选方向。认错时回看原片，检查是截图太晚、来向不同，还是提示不清。"
+      ],
+      [
+        "核对你和三个助手的分歧",
+        "用同一批帧和字幕比较 Codex、Antigravity、Claude。分别数漏掉几处、凭空多说几处。另留一段新视频给第六周。"
+      ],
+      [
+        "换个方向再走一次",
+        "找同一区域另一段连续攻略，补一张不同来向的卡。用手机对照两段回放，确认两种来向不会混用。"
+      ],
+      [
+        "单独测试字幕的影响",
+        "固定模型、提示词与画面，仅切换有无字幕。记录哪条事实变准确，哪个作者猜测被当成事实。"
+      ]
+    ],
+    "prompt": "只根据我给出的带时间关键帧和字幕，按顺序列出需要转向的路口。每处写原片时间或帧号、转向前看得见的地标、下一步动作、证据。作者推测单独列出。缺少画面写「未知」，不补全剪辑中断的路线。",
+    "example": "一段画面只拍到进门，下一帧已经在楼上。合格的卡片应把中间走法留空。"
+  },
+  {
+    "name": "做一个能查路的手机页面",
+    "topic": "结构化输出",
+    "bright": "查路线卡",
+    "dark": "测试输出格式",
+    "icon": "cards",
+    "levels": [
+      2,
+      5
+    ],
+    "aim": "把模型回答变成能检索、能校验、能修正的记录。",
+    "check": "用手机点选起点和出口能找到对应卡片。换成没记录的组合，页面明确显示缺哪一段。",
+    "q": "数据格式正确，里面的事实也对吗？",
+    "key": "固定模型和素材，分别让它自由描述、按固定字段返回。先看程序能否读入，再回到视频检查事实。两种错误单独记。",
+    "tasks": [
+      [
+        "认识 JSON 和字段约束",
+        "把上周的一张卡改成带字段的记录。JSON 用键和值保存信息，Schema 规定哪些字段必填、可以填什么类型。"
+      ],
+      [
+        "做出最小查询页",
+        "只用一张图、一个模式、一条已核对的路径。让编程助手写一个离线网页，选择起点与出口后显示下一张地标卡。"
+      ],
+      [
+        "测三种输入",
+        "依次试已记录、未记录和缺失出口三种情况。只有第一种可以返回路线，另外两种应说明要确认什么。"
+      ],
+      [
+        "分开数格式错误和事实错误",
+        "用同一素材生成两版回答，记录每版缺了几个字段、写错了几个事实。保留一个格式合规但内容可疑的例子。"
+      ],
+      [
+        "让卡片能前进和回退",
+        "加入「到了」「走偏了」和视频时间定位。换一个没参与调试的片段，确认走偏时可以重选位置。"
+      ],
+      [
+        "测试少样本示例",
+        "保留同一套字段要求，只改变是否附一条合格示例。检查新片段是否被错误填入示例里的地点。"
+      ]
+    ],
+    "prompt": "只输出一个 JSON 数组。每条路段记录包含 map、mode、version、from、to、landmark、action、source_time、verified 和 needs_review。未知值用 null，待核实的字段名放进 needs_review 数组。仅按来源明确的核验状态填写 verified，不猜反向连接。",
+    "example": "一段记录可能完全符合 JSON 语法，却把起点和终点写反。用原视频核对方向。"
+  },
+  {
+    "name": "让程序找出可用路线",
+    "topic": "图搜索与规则",
+    "bright": "计算路线",
+    "dark": "验证通行条件",
+    "icon": "route",
+    "levels": [
+      4,
+      5
+    ],
+    "aim": "把地点写成节点，把能走的方向写成边。让程序只在满足条件的路线里比较时间。",
+    "check": "关闭一个出口后路线会切换，全部关闭则停止推荐。单向路不能反着走，时间不够时给出明确提醒。",
+    "q": "模型直接答路，和按规则计算，谁会漏掉限制？",
+    "key": "先用自己能手算的小路网。给模型与程序相同的数据，每次只改一个条件，检查是否多了一条不存在的道路。",
+    "tasks": [
+      [
+        "手画一个小路网",
+        "练习数据用 A→B 2 分、B→C 3 分、A→D 7 分。出口是 C、D。先手算两种选择，再试关闭 C。"
+      ],
+      [
+        "写出直撤函数",
+        "先筛掉未确认、条件未满足的出口。用非负行走时间跑 Dijkstra 最短路，另计出口等待。请助手逐行解释，自己改一条边。"
+      ],
+      [
+        "逐个改动条件",
+        "验证 C 和 D 均可用、仅 D 可用、两者都不可用。从 B 试走 A 应无路可走。两口都开但只剩 4 分钟时，最短也要 5 分钟，应提示超时风险。"
+      ],
+      [
+        "对照模型与程序",
+        "把同样的节点和条件交给模型自由回答。逐条标出错在连通性、出口条件还是时间计算。"
+      ],
+      [
+        "加入一个可选资源点",
+        "扩到两处出生区域。算清到目标、停留、走到出口、等待和缓冲的总时间，最多增加一个目标。"
+      ],
+      [
+        "把边界条件写成测试",
+        "检查剩余时间刚好够、少一分钟、出口状态未知。再用一张新路网复测，保留预期和实际结果。"
+      ]
+    ],
+    "prompt": "仅用这些虚构的有向边规划直撤。A→B 2 分钟，B→C 3 分钟，A→D 7 分钟。起点 A，出口 C 和 D，暂不计等待。分别计算两口可用、仅 D 可用、均不可用的结果。列出经过的边和总耗时，禁止添加边。",
+    "example": "上述练习的答案依次是 A→B→C 共 5 分钟、A→D 共 7 分钟、没有可用出口。练习数字不用于游戏。"
+  },
+  {
+    "name": "拍一张地图，少填几个字段",
+    "topic": "手机视觉识别",
+    "bright": "拍图预填",
+    "dark": "比较纠错耗时",
+    "icon": "scan",
+    "levels": [
+      3,
+      5
+    ],
+    "aim": "区分地图上看得到的符号、本局开放的出口和自己已满足的撤离条件。",
+    "check": "照片反光时允许返回未知。手动改正任意字段后可以重新规划，计时包含拍照、等待和纠错。",
+    "q": "让模型读图，真的能更快拿到正确路线吗？",
+    "key": "同批照片交替先用手选或模型辅助，减少熟悉画面的优势。单列手抄与自动预填两种方式。不能得出正确结果的样本记为失败，单列误放行的出口。",
+    "tasks": [
+      [
+        "准备三张手机实拍",
+        "各找一张清晰、斜拍、局部反光的图。先手写位置候选、可见标记、剩余时间和无法判断的字段。"
+      ],
+      [
+        "从照片提取候选值",
+        "让视觉模型先读出字段。将结果手填回查路页面，确认位置和出口条件后再计算。拍摄时间和当前时间分开记。"
+      ],
+      [
+        "对比两条操作路径",
+        "从拿起手机到看到正确下一步计时，包含识别等待和纠错。记录手选与模型辅助各要改几次。"
+      ],
+      [
+        "回看最费时的一次",
+        "如果模型把图标当成可用出口，给这两个状态设置独立字段。低可信度时展示原图，让自己确认。"
+      ],
+      [
+        "接入自动预填",
+        "照片允许外发时，通过自己的后端调用视觉模型。密钥留在服务端。仅本地使用时，可先粘贴识别结果自动填表。"
+      ],
+      [
+        "换平台复测",
+        "保持照片和字段定义相同，比较不同产品。记录漏读、误读、错误放行出口的次数和纠正时间。"
+      ]
+    ],
+    "prompt": "只读取本次拍屏。输出位置候选、可见的出口标记、画面明确写出的开放条件、剩余时间、任务与待确认字段。每个判断给出画面依据。看不清写 null。仅看到图标时不要判断能否使用。",
+    "example": "能看见一个出口标志，但说明文字被遮住。应记录「可见」，保留「条件待确认」。"
+  },
+  {
+    "name": "算清离百万还差多少",
+    "topic": "查表与工具调用",
+    "bright": "计算估值",
+    "dark": "检查重复计价",
+    "icon": "box",
+    "levels": [
+      4,
+      5
+    ],
+    "aim": "让模型读取物品和数值，让程序处理计算。理解普通函数与模型调用工具的区别。",
+    "check": "同一口径下，92 万移出 5 万、放入 12 万，应得到 99 万，还差 1 万。已有总数时不重复累加明细。",
+    "q": "同一张背包图，错在识别、查价还是计算？",
+    "key": "同一份图片和参考表分别让模型直接算、让程序根据模型读数算。对照手算结果，把读错数字、价格过期和重复计价分开记录。",
+    "tasks": [
+      [
+        "核对价值口径",
+        "准备同一局的背包和结算读数。局内估值、市场参考价与结算带出值分别记。战备值单列，口径不确定就标待核对。"
+      ],
+      [
+        "做一个差额计算器",
+        "使用同一口径的整数金额。差额取 0 与 100 万减当前估值中的较大值。加入主动撤、时间紧、空间不足时停止加点的规则。"
+      ],
+      [
+        "做三次手算检查",
+        "先试 92 万换物，再试刚好 100 万、总值未知。没有可靠数字时页面只提示核对，不能宣布达标。"
+      ],
+      [
+        "找出第一处错误",
+        "对比模型直接估价和程序计算。若输入值已读错，先修读数或确认步骤。保留一组出错样本。"
+      ],
+      [
+        "查表并检查空间",
+        "用已确认的物品尺寸和分区测试单件放置。再让模型提出一次查表请求，程序校验参数并返回结果，体验工具调用。"
+      ],
+      [
+        "对照视觉估计与格子算法",
+        "准备两个都剩 6 格的布局。一个有连续 2×3 空位，一个分散在独立区域。看哪种方法会错误判断能放下。"
+      ]
+    ],
+    "prompt": "从照片中读出可见总估值、明细与数量，标记来源和看不清的字段。已有总额时保留明细供核对，不把明细再次加入。只输出可确认的读数及哪些值还需要用户确认，不猜市场价。",
+    "example": "程序固定执行查表属于普通函数调用。让模型按定义提出工具名和参数、由应用校验执行并返回结果，才练到了模型工具调用。"
+  },
+  {
+    "name": "跑完一局，复测一次错误",
+    "topic": "评测与迭代",
+    "bright": "完整试用",
+    "dark": "复测旧错误",
+    "icon": "flag",
+    "levels": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "aim": "让第一次没参与调试的对局检验整个流程。用证据说明产品改了哪里、哪些结论仍需验证。",
+    "check": "用一局新回放走完流程，保留一次具体错误的修改前后结果，再复测以前做对的样本。",
+    "q": "改完一次之后，旧问题还会复发吗？",
+    "key": "用未见过的对局检验，再复测旧案例。区分识别、规则、资料和界面问题。一次高收益无法单独说明模型有效。",
+    "tasks": [
+      [
+        "冻结一份验收材料",
+        "拿出第一周预留的回放，提前写下起点、出口、合理下一步与不能判断的情况。测试前不要再调提示词。"
+      ],
+      [
+        "按真实顺序走一遍",
+        "用手机确认预设、查路、更新位置与估值、选择撤离、记录结算。新局清空旧位置与出口。手填也可以完成。"
+      ],
+      [
+        "修一次具体错误",
+        "从耗时或错误中选最影响使用的一项，定位到读图、资料、算法或界面。只改一处，再运行同一案例。"
+      ],
+      [
+        "写一页复盘",
+        "记录获得正确提示的耗时、走错次数和失败原因。成功撤离且结算至少 100 万才算达标，分母包含所有记录局。"
+      ],
+      [
+        "做成可安装的手机网页",
+        "将助手部署在自己可访问的安全站点，加入应用清单和离线缓存。断网测试手动查路与重新定位，云端功能单独标注。"
+      ],
+      [
+        "用新素材再试一遍",
+        "复测旧错误和另一组没见过的素材。按任务整理正确性、耗时与可获得的成本数据，写下继续用、换方法或暂缓的理由。"
+      ]
+    ],
+    "prompt": "根据这组测试记录逐条区分观察事实和原因假设。列出最早出现的错误、证据、只改一个变量的修复办法、必须继续通过的旧样本。写明当前样本还不能支持的结论。",
+    "example": "一局时间变短可能来自自己熟悉了地图。换一局新回放，并交替安排两种操作的先后顺序，再判断优化是否有效。"
+  }
+],
+[
+  [
+    "哪里值得用 AI？",
+    "我卡在找不到视频，还是看了也认不出路口？",
+    "如果两张截图就能让我选对方向，先做好地标卡。把模型用在局前整理视频，局内保留直接查卡。"
+  ],
+  [
+    "什么该变成数据？",
+    "怎么让一条建议既能被程序找到，又能被人核对？",
+    "把起点、出口、来向和原片时间存成字段。缺证据的路段留在草稿里。"
+  ],
+  [
+    "谁来算，谁来确认？",
+    "模型看见了两个相邻地标，就能判断道路连通吗？",
+    "人核对路段和出口条件，模型整理候选，程序只在已确认的图上计算。"
+  ],
+  [
+    "自动化省了谁的时间？",
+    "把拍照、等待、录入和纠错都算上，模型辅助比手选快吗？",
+    "若时间没有减少，保留手选入口。只自动填写识别稳定、容易纠正的字段。"
+  ],
+  [
+    "哪些数字可以相信？",
+    "画面总额、市场价格和结算价值能直接相加吗？",
+    "核对来源后再计算。读数有歧义时提示确认，把局内预计和最终达标分开。"
+  ],
+  [
+    "凭什么说产品变好了？",
+    "换一局没见过的回放，原来的改进还成立吗？",
+    "新素材也有改善、旧案例没有退步，才有理由扩大试用。证据不足时说清下一步要测什么。"
+  ]
+],
+[
+  [
+    "模型基础",
+    "第 0–1 周",
+    "上下文 · Token · 温度 · 推理强度",
+    "模型会把输入拆成称作 Token 的小单元。上下文窗口限制一次可处理的信息量，漏掉的关键帧也会影响判断。温度影响采样的随机性，推理强度设置会影响推理时投入的计算。不同产品的档位不能直接对齐。",
+    "给出听起来合理却没有证据的细节，叫作幻觉。尝试删掉转弯前的一帧，看模型会说未知还是补一条路。"
+  ],
+  [
+    "控制输入与输出",
+    "第 1–2 周",
+    "提示词 · 少样本 · JSON Schema",
+    "提示词交代任务、材料、边界和输出格式。给一两个合格样例称为少样本提示。JSON 是一种数据格式，Schema 描述字段类型和约束。",
+    "让模型输出带依据的地标卡，把未知记为 null。分别核对格式和事实。"
+  ],
+  [
+    "多模态理解",
+    "第 1、4 周",
+    "VLM · 关键帧 · 字幕 · OCR",
+    "视觉语言模型（VLM）能结合图片和文字回答。关键帧保留路口，字幕补充作者解说。OCR 负责读文字，图标含义和通行条件还要单独确认。",
+    "拿相同照片对比原图与局部裁图，看看反光、小字和倾斜分别影响哪些字段。"
+  ],
+  [
+    "模型与程序协作",
+    "第 3、5 周",
+    "图搜索 · 状态机 · Function Calling",
+    "路口是节点，能沿某一方向走的路段是边。非负耗时可用 Dijkstra 找最短路。状态机按条件切换查路、搜索和撤离。模型可提出工具调用，程序负责校验与执行。",
+    "模型读到 92 万，程序计算差额，你确认数值口径。说清这三个步骤里各自可能出什么错。"
+  ],
+  [
+    "AI 应用工程",
+    "第 2–6 周",
+    "前端 · 后端 · API · PWA",
+    "前端负责手机上的显示与操作。后端可以通过 API 请求模型结果，校验后返回。PWA 是可具备安装与离线能力的网页应用，需要单独设计缓存范围。",
+    "画出照片从手机到结果的路径。断网时保留哪些功能？识别失败时怎么手动完成？"
+  ],
+  [
+    "评测与复盘",
+    "贯穿全程",
+    "标注 · 留出集 · 回归测试",
+    "先人工写出可以核对的答案。留出一部分新素材，调试时不用。每次修复再测以前做对的案例，检查有没有引入新的错误。",
+    "先查是否推荐了不可用出口，再比较拿到正确答案所花的时间。失败案例单列。"
+  ],
+  [
+    "模型与产品差异",
+    "贯穿全程",
+    "系统指令 · 上下文 · 工具环境",
+    "聊天窗口背后还有系统指令、历史消息、可用工具、权限与重试流程。产品如何组织这些要素会改变结果。切换平台时可能同时改变多项条件。",
+    "固定素材、模型与评分规则，只改提示词中的一个变量。跨产品试用的结论限定到本次配置。"
+  ],
+  [
+    "何时值得进阶",
+    "第二轮按需",
+    "RAG · Agent · 微调 · 强化学习",
+    "资料增多找不到证据时，试先检索再生成（RAG）。多步任务需要动态选工具时，再比较智能体（Agent）与固定流程。微调需要可靠样本，强化学习还需要可验证的奖励信号。",
+    "先写下当前最常见的失败、现有方法的表现和希望改善的指标。能靠补一条资料解决，就先验证那条资料。"
+  ]
+],
+{
+  "brand": "<path d=\"m3 16 6-10h6l6 10-3 4H6z\"/><path d=\"m7 20 6-10h4\"/>",
+  "go": "<path d=\"M4 12h15m-6-6 6 6-6 6\"/>",
+  "prev": "<path d=\"m15 5-7 7 7 7\"/>",
+  "next": "<path d=\"m9 5 7 7-7 7\"/>",
+  "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>",
+  "calendar": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M7 3v4m10-4v4M3 10h18\"/>",
+  "film": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"m10 9 5 3-5 3z\"/>",
+  "cards": "<rect x=\"6\" y=\"7\" width=\"15\" height=\"14\" rx=\"2\"/><path d=\"M3 16V5a2 2 0 0 1 2-2h12M10 11h7m-7 5h4\"/>",
+  "route": "<circle cx=\"5\" cy=\"18\" r=\"2.5\"/><circle cx=\"19\" cy=\"6\" r=\"2.5\"/><path d=\"M8 18h9a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9\"/>",
+  "scan": "<path d=\"M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4M3 12h18\"/>",
+  "box": "<path d=\"m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5\"/>",
+  "flag": "<path d=\"M5 21V4m0 0c6-5 8 5 15 0v10c-7 5-9-5-15 0\"/>",
+  "check": "<path d=\"m5 12 5 5 9-10\"/>",
+  "print": "<path d=\"M6 8V3h12v5M6 17H3v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7h-3M6 14h12v7H6zM17 11h1\"/>",
+  "download": "<path d=\"M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4\"/>",
+  "copy": "<rect x=\"8\" y=\"8\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1\"/>",
+  "lamp": "<path d=\"M9 18c0-4-4-5-4-9a7 7 0 0 1 14 0c0 4-4 5-4 9zm1 3h4\"/>",
+  "lab": "<path d=\"M9 3h6m-5 0v6L4 19a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2L14 9V3M7 14h10\"/>",
+  "pen": "<path d=\"m4 16-1 5 5-1L21 7l-4-4zM14 6l4 4\"/>",
+  "down": "<path d=\"m5 9 7 7 7-7\"/>"
+});
+</script>
+</body>
+</html>
