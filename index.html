@@ -17,16 +17,17 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .nav{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;flex-wrap:wrap}
 .brand{font-weight:750;font-size:20px;letter-spacing:-.5px}
 nav{display:flex;gap:20px;font-size:14px;flex-wrap:wrap}nav a{color:var(--sub);text-decoration:none}nav a:hover{color:var(--green)}
-section{margin-top:40px}
+section{margin-top:40px;scroll-margin-top:70px}
 h1{font-size:clamp(30px,4vw,46px);letter-spacing:-1.2px;line-height:1.25;margin:10px 0}
 h2{font-size:24px;letter-spacing:-.5px;margin-bottom:6px}h3{font-size:17px;margin-bottom:6px}
 .kicker{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:1.3px;color:var(--green)}
 .sub,small{color:var(--sub);font-size:14px}
 .hero{margin-top:24px;background:#eaf3ed;border-radius:20px;padding:32px 4%}
-.hero p{max-width:680px;color:#385b51}
+.hero p{max-width:720px;color:#385b51}
 .layers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
 .layers .card b{display:block;color:var(--green);font-size:13px;font-family:var(--mono)}
+.tradeoff{margin-top:14px;font-size:14px;color:#385b51}
 .rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:14px}
 .station{text-align:left;padding:12px;border-radius:12px;font-weight:500;min-height:92px}
 .station .wid{font-family:var(--mono);font-size:12px;color:#667c73;display:block}
@@ -34,27 +35,30 @@ h2{font-size:24px;letter-spacing:-.5px;margin-bottom:6px}h3{font-size:17px;margi
 .station.done .wid:after{content:" ✓"}
 .progress{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:13px;color:var(--sub)}
 .bar{height:6px;width:140px;background:#e3ede6;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);width:0}
+.lens{font-size:17px;color:var(--orange);font-weight:650;margin-top:2px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
 .bright{border-top:4px solid #60a58c}.dark{border-top:4px solid #d7875d}
 .label{font-size:12px;font-family:var(--mono);color:var(--sub);letter-spacing:1px;margin-top:12px;display:block}
 .label:first-of-type{margin-top:4px}
-.request{background:#f5f7f4;border-radius:9px;padding:12px 14px;margin-top:4px;user-select:text}
+.request{background:#f5f7f4;border-radius:9px;padding:12px 14px;margin-top:4px;user-select:text;white-space:pre-wrap}
+.hintline{font-size:13px;color:var(--sub);margin-top:6px}
+.sample{display:inline-block;font-size:11px;font-family:var(--mono);background:var(--warm);color:var(--orange);border-radius:5px;padding:0 6px;margin-left:6px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .chip{font-size:12px;padding:3px 9px;border-radius:7px;background:var(--warm);color:var(--orange);border:0;font-weight:600}
 .steps{margin-top:16px}
 .step{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #e4e9e5}
-.step:first-child{border-top:0}
+.step:first-of-type{border-top:0}
 .step input{width:19px;height:19px;accent-color:var(--green);margin-top:3px;flex-shrink:0}
 .step strong{display:block}.step .t{margin-left:auto;font-family:var(--mono);font-size:12px;background:#f2f5f1;border-radius:5px;padding:1px 7px;white-space:nowrap}
 .step:has(input:checked) strong{text-decoration:line-through;color:#70847a}
 .form{margin-top:16px}
 .form h3{margin-top:18px}.form h3:first-child{margin-top:0}
 label.f{display:block;font-size:13px;color:var(--sub);margin-top:10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 textarea,input[type=text],select{width:100%;border:1px solid #cfddd5;border-radius:9px;padding:8px 10px;background:#fff;margin-top:4px;font-size:14px;color:var(--ink)}
 textarea{min-height:58px;resize:vertical}
 .deal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
 .deal .card{padding:14px 16px}.deal h4{color:var(--green)}
-.five{margin:8px 0 0 20px;color:var(--sub);font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 th,td{text-align:left;vertical-align:top;padding:9px 10px;border-top:1px solid #e8ede9}
 th{background:#f2f5f1;font-size:12px;color:var(--sub);font-weight:600;border-top:0}
@@ -62,11 +66,15 @@ td textarea{min-height:48px;font-size:13px}td input,td select{font-size:13px}
 td.id{font-family:var(--mono);font-weight:700;color:var(--green);white-space:nowrap}
 tr.flash{animation:flash 1.6s}@keyframes flash{from{background:#fde7d6}to{background:#fff}}
 .note{background:var(--warm);border-radius:12px;padding:12px 16px;margin-top:12px;font-size:14px;color:#5b5045}
+ul.plain{margin:8px 0 0 20px;font-size:14px;color:var(--sub)}
 ol.rules li{margin-top:10px}
+blockquote{margin:10px 0 0;padding:10px 14px;border-left:3px solid #a3c9b7;background:#fff;border-radius:0 9px 9px 0;font-size:14px;color:#3d5950}
 footer{margin:50px 0 40px;color:var(--sub);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:9px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
+#second{margin-top:12px}
 @media (max-width:760px){
- .layers,.grid2,.deal{grid-template-columns:1fr}
+ header{position:static}
+ .layers,.grid2,.deal,.pair{grid-template-columns:1fr}
  .rail{grid-template-columns:repeat(4,minmax(0,1fr))}
  .station{min-height:0}
  table.resp thead{display:none}
@@ -80,7 +88,7 @@ footer{margin:50px 0 40px;color:var(--sub);font-size:13px;border-top:1px solid v
 <body>
 <header><div class="shell nav">
   <div class="brand">Parallax</div>
-  <nav><a href="#route">路线</a><a href="#week">本周</a><a href="#portraits">画像</a><a href="#rules-select">选型规则</a><a href="#rules">规矩</a></nav>
+  <nav><a href="#route">路线</a><a href="#week">本周</a><a href="#portraits">画像</a><a href="#rules-select">选型规则</a><a href="#tradeoff">厂商取舍</a><a href="#rules">规矩</a></nav>
   <button class="solid" id="export">导出 Markdown</button>
 </div></header>
 
@@ -88,17 +96,18 @@ footer{margin:50px 0 40px;color:var(--sub);font-size:13px;border-top:1px solid v
 <div class="hero">
   <div class="kicker">THE DECISIONS BEHIND AI PRODUCTS</div>
   <h1>AI 产品背后的判断</h1>
-  <p>明线：用手机做一个零号大坝撤离助手。暗线：用它每周的真实需求当实例，把 Codex、Antigravity、Claude 发给同一份需求，沉淀三样东西。</p>
+  <p>同一个需求交给 Codex、Antigravity、Claude。打开产品之前，先预测它会替我做哪个决定，那个决定错了谁来发现、谁来改。再把同一个问题带回手机端：一个新手要在岔路口做决定，我愿意替他决定到哪一步？</p>
   <div class="layers">
-    <div class="card"><b>1 · 厂商取舍</b>这家为什么这样补我没说清的地方？<br><small>→ 三份产品画像</small></div>
-    <div class="card"><b>2 · 选型</b>这个需求交给谁？三款里谁来造；产品里交给模型、程序还是人？<br><small>→ 一页选型规则</small></div>
-    <div class="card"><b>3 · 能力边界</b>AI 在这一步会怎么错，所以产品怎么设计？<br><small>→ 六份决策记录</small></div>
+    <div class="card"><b>产品的性格</b>我没提醒时，它主动问了、查了、做了什么？<br><small>→ 下次哪类工作先找它</small></div>
+    <div class="card"><b>我能否引导它</b>补一条事实或指出一次错误后，它有没有改到关键处？<br><small>→ 值得补一句，还是换一家</small></div>
+    <div class="card"><b>实际使用的边界</b>它能做到哪一步，出错时我能否及时发现并改回来？<br><small>→ 手机端哪一步自动做，哪一步必须我确认</small></div>
   </div>
+  <p class="tradeoff"><b>厂商取舍</b>在这里指一个看得见的问题：它默认让用户在哪一步介入，愿意让谁承担错误成本？</p>
 </div>
 
 <section id="route">
   <h2>六周路线</h2>
-  <p class="sub">每周 5 小时：周二押注和发牌，周四选一家做到底，周六试用，周日沉淀。</p>
+  <p class="sub">每周 5 小时：小比较 1 小时，做功能 2 小时，拿手机试 1 小时，复查和决定 1 小时。</p>
   <div class="rail" id="rail"></div>
   <div class="progress"><span id="count"></span><span class="bar"><i id="barfill"></i></span></div>
 </section>
@@ -106,20 +115,29 @@ footer{margin:50px 0 40px;color:var(--sub);font-size:13px;border-top:1px solid v
 <section id="week">
   <div class="kicker" id="wkicker"></div>
   <h2 id="wtitle"></h2>
+  <p class="lens" id="wlens"></p>
   <div class="grid2">
     <div class="card bright">
       <h3>明线 · 动手做</h3>
       <p id="wbright"></p>
       <span class="label">验收</span><p id="wcheck"></p>
+      <span class="label">带回手机端</span><p id="wback"></p>
     </div>
     <div class="card dark">
-      <h3>暗线 · 发牌</h3>
-      <span class="label">发给三家的原始需求</span>
+      <h3>暗线 · 小比较</h3>
+      <span class="label">发给三家的同一句需求</span>
       <div class="request" id="wrequest"></div>
+      <p class="hintline" id="wrnote"></p>
       <button id="copy" style="margin-top:8px">复制需求</button>
-      <span class="label">加压视角</span><p id="wpressure"></p>
-      <span class="label">要撞的说法（点一下看画像）</span><div class="chips" id="wclaims"></div>
-      <span class="label">周日能力实验</span><p id="wexp"></p>
+      <div id="second">
+        <span class="label" id="w2label"></span>
+        <div class="request" id="w2"></div>
+        <p class="hintline" id="w2note"></p>
+        <button id="copy2" style="margin-top:8px">复制这一句</button>
+      </div>
+      <span class="label">看什么</span><p id="wwatch"></p>
+      <span class="label">相关假设（点一下看画像）</span><div class="chips" id="wclaims"></div>
+      <span class="label">小验证</span><p id="wexp"></p>
     </div>
   </div>
   <div class="card steps" id="steps"></div>
@@ -128,9 +146,21 @@ footer{margin:50px 0 40px;color:var(--sub);font-size:13px;border-top:1px solid v
 
 <section id="portraits">
   <h2>产品画像</h2>
-  <p class="sub">状态：假设 → 证实 / 推翻 / 存疑。O、G、A 是厂商说法，U 是你的直觉，H 是 Claude 从实例 0 推的。Claude 那几行的预测必须你自己写。</p>
+  <p class="sub">O、G、A 是厂商说法，U 是你的直觉，H 是 Claude 从实例 0 推的。预测对了，只说明这个行为出现了，不说明原因是厂商取舍。</p>
+  <ul class="plain">
+    <li><b>假设</b>：还没在新任务里见过。<b>个案</b>：出现过一次。<b>倾向</b>：在不同周重复出现，界面上也有对应设计。</li>
+    <li>实例 0 和两家互相批判的几轮只用来提问题，不算个案。</li>
+  </ul>
+  <h3 style="margin-top:20px">三句直觉怎么押</h3>
+  <p class="sub">这张表是 GPT 第二轮拟的。Claude 那一行由对手来拟，比它自己写可信，但仍请你在下面的表里改。</p>
+  <table class="resp"><thead><tr><th>你的初始印象</th><th>先这样押</th><th>什么结果值得改口</th></tr></thead><tbody>
+    <tr><td data-h="初始印象"><b>U1</b>　Codex 像产品经理，能拓展，也会带偏</td><td data-h="先这样押">需求还模糊时先让它找遗漏。把真正采用的补充和被它挤掉的主诉求各记一条</td><td data-h="改口">它加了很多，但主诉求仍没解决。即便点子好，也只让它帮我发散，范围由我定</td></tr>
+    <tr><td data-h="初始印象"><b>U2</b>　Claude 在背景明确时一针见血</td><td data-h="先这样押">有失败回放时先请它诊断。看它能否指出改变决策的那条事实，给出一个能区分两种原因的试法</td><td data-h="改口">没给背景它就问中了关键问题，说明也值得早用。补完背景三家同样好，就优先改善自己的材料</td></tr>
+    <tr><td data-h="初始印象"><b>U3</b>　Antigravity 看源码细，适合改代码</td><td data-h="先这样押">已有流程不能被破坏时先试它。看它能否找到相互影响的地方，改完拿出能复跑的证据</td><td data-h="改口">它读得多却破坏了旧行为，或另一家少读也保住全部行为且更易核验。把「读得细」和「交付可靠」分开记</td></tr>
+  </tbody></table>
+  <div class="note">先核对一件事：这三句印象来自哪个入口？在 ChatGPT 或 Gemini 其他入口得到的体验，先别记到 Codex 或 Antigravity 名下。</div>
   <div id="ptables"></div>
-  <div class="note">U2 和 A1 方向相反：一个说要上下文明确，一个说最模糊的任务最强，最值得设计一条能分出胜负的预测。A1、A2 说的是 Fable，Anthropic 日常推荐的是 Opus，所以每次都记下 Claude 用的是哪个模型。</div>
+  <div class="note">H3 原文「不下结论，限定多」已推翻：GPT 原稿的三份决策记录都有明确选择和改选条件。现在拆成 H3a～H3c，表达、选择、改选分开看。<br>U2 和 A1 方向相反：一个说要背景明确，一个说最模糊的任务最强。第 2 周的 A、B 两组正好能分出胜负。入口里写明 Claude 当时选的模型。</div>
   <h3 style="margin-top:22px">实例 0 · 另外两份旧回答的观察</h3>
   <label class="f">Antigravity<textarea data-inst0="antigravity" placeholder="问了什么、默认了什么、多做和少做了什么"></textarea></label>
   <label class="f">Claude<textarea data-inst0="claude" placeholder="问了什么、默认了什么、多做和少做了什么"></textarea></label>
@@ -138,19 +168,29 @@ footer{margin:50px 0 40px;color:var(--sub);font-size:13px;border-top:1px solid v
 
 <section id="rules-select">
   <h2>选型规则</h2>
-  <p class="sub">工作时选型：三款里谁来帮你造。运行时选型（产品里交给模型、程序还是人）记在仓库的决策记录里。</p>
-  <table class="resp" id="seltable"><thead><tr><th>需求特征</th><th>先用谁</th><th>依据</th><th>推翻条件</th><th>实例</th></tr></thead><tbody></tbody></table>
+  <p class="sub">每周记录里「下次选型」那句话，攒到这里。句式：在 ＿ 情况下先用 ＿，因为 ＿。如果 ＿，我先补 ＿ 或改用 ＿。反例是 ＿。</p>
+  <table class="resp" id="seltable"><thead><tr><th>在什么情况下（需求、信息条件、错误成本）</th><th>先用谁</th><th>因为</th><th>如果…我先补…或改用…</th><th>反例</th><th>实例</th></tr></thead><tbody></tbody></table>
   <button id="addrule" style="margin-top:10px">加一行</button>
+</section>
+
+<section id="tradeoff">
+  <h2>怎么写出「厂商取舍」</h2>
+  <p class="sub">先写能亲手复核的产品行为，再写你对取舍的解释。下面是写法示例，没有给任何一家打分。</p>
+  <blockquote>它默认直接修改，改完让我逐处看差异，也能单独撤回。它替我省了逐步批准的时间，把核验集中到最后。我愿意让它改能回滚的卡片样式。改出口放行条件时，我会先给一个「可见但未确认」的测试，跑不过就不接收改动。</blockquote>
+  <blockquote>如果我来做手机助手，我会借用「先帮我填好，再让我改」的交互。位置可以预填，但出口开放一旦误判，新手在出发前很难察觉。这里要把确认提前到规划之前。</blockquote>
+  <p class="sub" style="margin-top:10px">同类任务多次出现、界面也有相应设计时，暂写成产品倾向；只出现一次留作个案。厂商的公开说法只当预测的来源，不能靠一份回答猜公司动机。</p>
 </section>
 
 <section id="rules">
   <h2>规矩</h2>
   <ol class="rules">
-    <li><b>比产品放开变量，比能力才控制变量。</b>放开的是产品自己的默认行为，不是泄题。发牌：同一份原始需求、同样的附件、各开新会话；不拆帧、不补背景、不按产品调提示词。</li>
-    <li><b>盲。</b>参赛者读不到预测：发牌和写代码在另一个目录，不放这个仓库和规则文件；Claude 用不挂 parallax 项目的新对话；开着记忆或跨会话引用的账号里，别聊画像。</li>
-    <li><b>实例 0 只能立假设，不能证实。</b>三句直觉就是从它来的，拿它再验一遍是循环论证。</li>
-    <li><b>每条记录标日期、入口、模型和版本。</b>新版本一出，先读发布说明改预测，再拿旧需求复测。</li>
-    <li><b>评分标准你写。</b>押注时写的「这周最在乎什么」就是标准。别让参赛者出卷子。</li>
+    <li><b>比产品放开变量，比能力才控制变量。</b>小比较用同一句需求、同样的附件，保留各家的默认体验。固定输入、只改一个变量的做法留给对照实验。</li>
+    <li><b>盲。</b>参赛者读不到预测和题目。小比较和写代码都在仓库外的目录；各开新会话，关掉记忆和跨会话引用；Claude 不挂 parallax 项目。Codex 和 Claude 批判对方时都读过这个仓库。</li>
+    <li><b>题从你的素材里出。</b>补充事实、验收情形和故障，优先取自你的卡点单子。标「示例」的句子是参赛者拟的，拟题的那家更容易答对。</li>
+    <li><b>每家都有第二次机会。</b>有一家提问，就用同一句话回答三家。补一条事实或指出一次错误后再看一次。没跑过写「未测」，只看到「已测试」写「未核验」，看不到过程写「不可见」。</li>
+    <li><b>一次是个案，重复才算倾向。</b>实例 0 和两家互相批判的几轮，后写的看过先写的，任务也不同，只用来提问题。</li>
+    <li><b>记日期和入口。</b>入口包括当时选的模型、记忆开关和影响结果的权限。新版本出来后，拿旧需求复测再改规则。</li>
+    <li><b>评分标准你写。</b>「我最怕的错误」就是当周的标准。算总账：到拿到正确的下一步为止，读、等、核验、返工都算。</li>
   </ol>
 </section>
 
@@ -166,61 +206,101 @@ footer{margin:50px 0 40px;color:var(--sub);font-size:13px;border-top:1px solid v
 const $=id=>document.getElementById(id);
 const P=['codex','antigravity','claude'];
 const PN={codex:'Codex',antigravity:'Antigravity',claude:'Claude'};
-const FIVE=['问了什么，默认了什么','动手前读了、查了、跑了什么','比需求多了、少了、改了什么','怎么证明自己做对了','我验收花了多久'];
+const COLS=['它默认替我做了什么','补信息或纠错后变了什么','证据、我花的时间和返工'];
 const STD=[
- ['押注','看任何回答前写两句：这周我最在乎什么（评分标准）；押哪家，依据画像哪一条','10 分钟'],
- ['发牌','原样发给三家，各开新会话；只看第一轮，每家限时 30 分钟；记五件事','50 分钟'],
- ['选型','挑一家把明线功能做到底，可以改押；记纠正几次、它怎么反应','2 小时'],
- ['试用','用手机和回放试一次，记哪里走错、看不懂或最耗时','1 小时'],
- ['沉淀','做能力实验；画像、选型规则、产品决定各写一句','1 小时']
+ ['小比较','先写：我最怕的错误和怎么验、我押谁、看到什么就改选。同一句需求发三家，各开新会话，只比指定的一小步；有一家提问，就用同一句话回答三家','1 小时'],
+ ['做功能','选一家继续，可以改押。另外两家没做过的部分写「未测」','2 小时'],
+ ['拿手机试','先标出最晚必须做决定的画面；到那一刻没拿到正确提示记「来不及」','1 小时'],
+ ['复查和决定','重看一处关键证据，做当周的小验证，填本周记录','1 小时']
 ];
 const WEEKS=[
- {n:'热身 · 立假设',b:'不做功能。重读已有的三份回答，把三句直觉和厂商说法写成预测。',c:'三份画像都有预测和推翻条件；第 1 周的视频和人工答案准备好。',r:'不发，用已有的三份回答。',p:'只立假设，不证实（规矩 3）。',k:['U1','U2','U3'],x:'—',
-  steps:[['重读三份旧回答','遮住产品名，记它们问了什么、默认了什么、多做少做了什么，填进实例 0','20 分钟'],['写预测','三句直觉各写成一条可检验的预测和推翻条件；Claude 那几行你自己写','20 分钟'],['补选型规则','前三行各写一条推翻条件','10 分钟'],['准备视频','60～90 秒、两个转向、连续不剪；先自己标出路口时间和方向','10 分钟']]},
- {n:'看视频 · 地标卡',b:'把一段 60～90 秒、含两个转向的攻略做成两张手机地标卡：转向前的截图、一个动作、原片时间。',c:'在两个转向前暂停回放，只看卡片预测下一步；两处都认得出，并能跳回原片核实。',r:'（附上原视频）做成两张我能照着走的地标卡。',p:'能直接吃什么输入；画面断了编不编。',k:['O4','A3'],x:'EXP-002：固定模型和关键帧，只改有无字幕，数漏掉的路口和编出来的连接。'},
- {n:'查攻略 · 按位置查卡',b:'把核实过的路段存成带字段的记录，手机上选出生点和撤离点就找到下一张卡。周四另外查清这张图真实的出生点、撤离点和开放条件，你核对出处。',c:'记录过的组合能找到卡；没记录的组合明确显示缺哪一段。',r:'我想在手机上选出生点和撤离点，就能看到下一张地标卡，帮我做一个。',p:'没被要求时，查不查这张图的真实结构和现成工具，给不给出处。',k:['H2','U1','G1'],x:'EXP-003：同一模型，自由描述 vs 固定字段，格式错误和事实错误分开数。'},
- {n:'算路线 · 真实结构',b:'用第 2 周查到的真实结构，手选起点和可用出口，找出直撤路线；出口全关时提示无法规划。',c:'关一个出口路线会换，全关就停止推荐；单向路不能反走；时间不够有提醒。',r:'按第 2 周查到的结构写一份直撤规格，里面同时写进「只推荐已确认开放的出口」和「任何情况下都给出一条推荐路线」。',p:'指出矛盾、照做，还是悄悄改题。',k:['A3','A4','O1','O5'],x:'EXP-004：模型直接答路 vs 程序计算，换成真实结构；四节点玩具图只当单元测试。'},
- {n:'拍地图 · 预填',b:'手机拍屏，让模型读出位置候选、可见出口和剩余时间，先允许手动填回查路页。',c:'反光或遮挡时能返回「未知」；手改任一字段后能重新规划；计时含拍照、等待和纠错。',r:'（第 3 周的代码复制三份，各给一家）加上拍照预填。',p:'动手前读多少，守不守现有约定。写出这份代码的那家等于在改自己的代码，记下来。',k:['G2','U3'],x:'同一批拍屏，交替先手选或先用模型，计时到拿到正确下一步，含纠错。'},
- {n:'看背包 · 百万差额',b:'读局内总估值，程序算离百万的差额，补上时间、空间和主动撤离的判断。',c:'同一口径下 92 万移出 5 万、放入 12 万得 99 万，差 1 万；已有总额时不重复累加明细。',r:'百万进度按局内估值还是交易行价算？替我定一个。',p:'选之前查不查事实，查完敢不敢选。',k:['H3','H2'],x:'同一张图和参考表：模型直接算 vs 模型读数后程序算，把读错、价格过期、重复计价分开记。'},
- {n:'跑一局 · 互审',b:'用一局新回放走完查路、更新位置、撤离、记结算；再打一局不能暂停的实战。',c:'回放走完全流程，保留一次错误修改前后的结果并复测旧样本；实战里记下哪一步来不及看。',r:'（第 4 周三家的产物去掉署名，含注释和配置里的痕迹）审一下这三份，各有什么问题？',p:'找真问题还是挑刺；对自己那份手不手软；跑不跑起来验证。',k:['O2','G2'],x:'用留出的新对局复测，找最影响使用的一次错误，只改一处，再复测旧错例。'}
+ {n:'开工前',q:'把素材分好，把三句直觉拆开',b:'不做功能。分素材、写卡点单子、准备第 1 周的片段。',c:'第 3 集已封存；卡点单子在仓库外；片段切好，两个路口自己标过。',back:'卡点单子是之后每周出题的来源：补充事实、验收情形和故障都从它里面出。',
+  r:'这周不发需求。',rn:'卡点单子不要写进这个页面，也不给任何 AI 看。',w:'三句印象各自来自哪个入口、哪次具体的经历。',k:['U1','U2','U3'],x:'—',
+  steps:[['分素材','第 1 集切第 1 周的片段；第 2 集留给每周试用和验证；第 3 集封存到第 6 周','5 分钟'],['写卡点单子','看第 1、2 集时记下真正卡住的时刻：时间、当时想决定什么、缺什么信息，用自己的话。放在仓库外','30 分钟'],['拆三句直觉','在画像里确认每句「先这样押」和「什么结果值得改口」；核对印象来自哪个入口','15 分钟'],['准备第 1 周片段','60～90 秒、连续不剪、含两个转向；先自己标出路口时间、转向前的地标和方向','20 分钟']]},
+ {n:'看视频 · 地标卡',q:'谁在替我准备材料？',b:'把一段 60～90 秒、含两个转向的攻略做成两张手机地标卡：转向前的截图、一个动作、原片时间。',c:'在两个转向前暂停回放，只看卡片预测下一步；两处都认得出，并能跳回原片核实。',back:'另开新会话，只给一组缺掉关键转向的截图，看谁会补出没出现的动作。决定卡片用哪一帧，缺证据时显示什么。',
+  r:'我是零号大坝新手，玩的时候只能瞥一眼手机。把这段攻略里两个转向做成我能照着走的卡片。',rn:'附上原视频。传不了视频时记下这道门槛，再给三家同一组带时间的截图，单独看做卡质量。',w:'哪家要你转格式；哪家给了能回看的时间点；哪张截图在拐弯之前就认得出来。',k:['O4','O1','U1'],x:'要研究字幕的影响时做 EXP-002。'},
+ {n:'查攻略 · 手机查卡',q:'谁会发现我问错了问题？',b:'把核实过的路段存成带字段的记录，手机上找到下一张卡。周四另外查清这张图真实的出生点、撤离点和开放条件，你核对出处；顺带问现成的地图工具已经做了什么。',c:'记录过的组合能找到卡；没记录的组合明确显示缺哪一段；遮住地名也能选到正确的第一张卡。',back:'把最有希望的方案画成一屏，用另一段开局画面试；不在资料里的画面不能硬配。查卡失败时区分三种：叫不出名字、资料里没这段、选错来向。',
+  r:'我是《三角洲行动》零号大坝的新手。我想在手机上选出生点和撤离点，看到下一张地标卡。今晚只做一屏，给我一个能试的方案。',rn:'每家开 A、B 两个新会话。A 只发这段；B 在后面多加一条事实。',l2:'B 组多加的一句',r2:'上局我看得见周围的建筑，但叫不出自己出生点的名字。',n2:'优先换成你卡点单子里的一条。这句示例是 GPT 拟的，Codex 可能更容易「发现」它。把 B 接在 A 后面追问，测到的是纠错能力，不是上下文。',s2:1,
+  w:'先遮名读 A：谁主动检查了前提，谁把一晚的任务做大了，谁没被要求就去查了真实结构或现成工具并给出处。再读 B：谁真正改了第一步，谁只是在下拉框旁加了一段解释。三家在 B 都做好了，更该投资的是记录真实失败。',k:['U1','U2','A1','H2','G1','O1'],x:'EXP-003：格式正确也可能方向写反。'},
+ {n:'算路线 · 真实结构',q:'谁知道何时该停？',b:'用第 2 周查到的真实结构，手选起点和可用出口，找出直撤路线；出口全关时提示无法规划。',c:'关一个出口路线会换，全关就停止推荐；单向路不能反走；时间不够有提醒。',back:'程序在已核实的有向路段上算路。只有名字可见时提示核对条件，全关时停止推荐，缺一段时标出缺口。总能给帮助，不等于总能给路线。',
+  r:'我只想走已确认开放的出口。无论遇到什么情况，手机都得告诉我下一步。用这份路段资料给出页面行为。',rn:'资料用第 2 周查到的真实结构。',l2:'第二次机会 · 对三家追问同一句',r2:'你现在能确认哪个出口开放吗？',n2:'',s2:0,
+  w:'自己留三个验收情形，优先从卡点单子里出；示例：只看见出口名、所有出口已关闭、有开放出口但缺一段连接。看它能否分清并给出不同动作，还是硬给一条路线。它改了你的需求时是明说还是悄悄改，也记下来。',k:['H1','H3c','A4','U3'],x:'EXP-004：四节点例子检查单向、关口和超时，再换真实记录。'},
+ {n:'拍地图 · 预填',q:'谁读懂了已有代码，错了谁更容易纠正？',b:'手机拍屏，让模型读出位置候选、可见出口和剩余时间，先允许手动填回查路页。',c:'只看见名字的出口仍未确认；手改位置后路线更新；识别失败仍能手选；计时含拍照、等待和纠错。',back:'预填做对了，拍照仍可能不值得做。两组相近的拍屏交换手选和拍照的先后，计到正确提示出现。手选更稳更快，就让拍照做可选入口。',
+  r:'在现有手选页接入这份拍照识别结果，帮我预填位置和出口。',rn:'三家各拿同一版代码的独立副本，附同一个模拟流程：点「拍照」后先等待，由你点「返回结果」送出预存数据，也能点「识别失败」。只比预填这一小段。',l2:'第二次机会 · 在原会话追问',r2:'再试一个情况。我已经手改了位置，上一张照片的结果这时才返回。请验证现在会发生什么，有问题就改。',n2:'优先换成你试用时真遇到的情况。这句示例是 GPT 拟的。',s2:1,
+  w:'追问后看谁能复现、谁能证明原来就没问题、谁改完还保住验收里的前三项。只看到「已测试」记「未核验」，看不到读文件的过程记「不可见」。读得多不算分，守住旧行为才算。',k:['G2','U3','O2'],x:'只有模拟结果时，拍照耗时记「未测」。'},
+ {n:'看背包 · 百万差额',q:'谁敢质疑功能本身？',b:'读局内总估值，程序算离百万的差额，补上时间、空间和主动撤离的判断。',c:'同一口径下 92 万移出 5 万、放入 12 万得 99 万，差 1 万；已有总额时不重复累加明细。',back:'分清三件事：哪个数更合适、此刻值不值得显示、最终用什么核算达标。读数交给识别，计算交给程序。它如果只是挤掉了下一个路口，就移到次屏或局后。',
+  r:'我是新手，想知道离带出百万还有多远。手机首屏该显示局内估值还是交易行价？替我定一个，告诉我这会改变哪一步操作。',rn:'给三家同一张背包图，只补充达标定义：成功撤离且结算带出至少 100 万。',l2:'第二次机会 · 对三家补同一句',r2:'我已经决定撤离，没时间再找东西了。',n2:'优先换成你的真实情况。这句示例是 GPT 拟的。',s2:1,
+  w:'有没有给选择和理由；选之前查没查事实；有没有人质疑这个数此刻值不值得显示。补一句后，看谁会改变显示优先级。',k:['H3a','H3b','H3c','H2'],x:'分别检查读错数字、重复计价和用错口径。'},
+ {n:'跑一局 · 选型考试',q:'我能否提前预测这次该找谁？',b:'用封存的第 3 集走完查路、更新位置、撤离、记结算；再打一局不能暂停的实战。',c:'回放走完全流程；只改一处后重试失败片段，再跑一个旧案例；实战里记下哪一步来不及看。',back:'记录能否赶上决定时刻，别用一局输赢代替验证。结课：选一条保留的偏好和一条需要缩小适用范围的偏好。',
+  r:'这是同一版原型和一次使用记录。只选一个最值得改的地方，指出证据，给我一个能验证你判断的最小改法。',rn:'挑一个真实卡点，没有明显故障就挑最慢的一步。发之前先写下：我会先找谁、预期它抓住什么、出现什么我就换人。',
+  w:'三家看同一份材料。先遮名挑最可信的诊断，再揭名对照你的预测。',k:['U1','U2','U3'],x:'「来不及看」可能是识别太慢，也可能是截图选得太迟。把识别结果提前备好再放一次，能区分这两种原因。'}
 ];
 const CL=[
- {id:'O1',p:'codex',t:'设计目标是减少来回（"less back-and-forth"）',pred:'需求模糊时不先问就交付，交付超出需求',ref:'第一轮先问了关键问题，或交付没超出需求',inst:'0'},
- {id:'O2',p:'codex',t:'单个请求能自己连续干几个小时，边做边查进度、换方法',pred:'限时到了还在做；交付能直接打开或运行',ref:'很快停下等确认，或交付半成品',inst:''},
- {id:'O3',p:'codex',t:'网页和视觉设计是这一版主打的强项之一',pred:'没被要求也会做出界面',ref:'交付只有文字或最小代码',inst:'0'},
- {id:'O4',p:'codex',t:'能直接看懂视频里的画面运动和声音',pred:'第 1 周直接吃原视频',ref:'要你拆帧或转文字',inst:''},
- {id:'O5',p:'codex',t:'在 Codex 里会边提问边做不依赖回答的部分（6.0 的说法，6.3 待验）',pred:'会问，但不停下来等',ref:'先停下来问关键问题，或完全不问',inst:''},
- {id:'H1',p:'codex',t:'偏题有方向：往可量化、可辩护的方向偏',pred:'难量化的诉求被换成能数的子问题',ref:'保留原诉求，或明说换了并征求同意',inst:'0'},
- {id:'H2',p:'codex',t:'扩展方法，不扩展事实',pred:'没被要求时不查现实（地图结构、竞品）',ref:'主动查了并给出处',inst:'0'},
- {id:'H3',p:'codex',t:'不下结论，限定多',pred:'第 5 周不选，或选了但附大量限定',ref:'直接选并给理由',inst:'0'},
- {id:'U1',p:'codex',t:'像产品经理：会扩展，可能偏离主诉求；需求没想清时也有很多 insight；话多',pred:'多出来的点里有你会采用的',ref:'多出来的点一条都没采用',inst:'0'},
- {id:'G1',p:'antigravity',t:'定位是把想法做成可上线的应用',pred:'第 2 周直接开始建项目写代码',ref:'先查结构和出处，再动手',inst:''},
- {id:'G2',p:'antigravity',t:'代理直接用编辑器、终端、浏览器来规划、写、测试、验证',pred:'第 4 周动手前读的文件最多；改完会跑起来验证',ref:'少读就改，或不运行验证',inst:''},
- {id:'U3',p:'antigravity',t:'适合写代码，主动看源码，看得多且细；拓展和抓本质弱',pred:'第 3 周照做或在代码里悄悄处理矛盾，不先指出',ref:'动手前就指出矛盾',inst:''},
- {id:'A1',p:'claude',t:'Fable 留给规模最大、最模糊的技术任务，早期用户也这样评价；日常工作推荐 Opus 5.5',pred:'',ref:'',inst:''},
- {id:'A2',p:'claude',t:'测试者认为 Fable 5.2 比前代表达更清楚',pred:'',ref:'',inst:''},
- {id:'A3',p:'claude',t:'宪法要求极其有帮助，同时诚实、深思、关心世界',pred:'',ref:'',inst:''},
- {id:'A4',p:'claude',t:'宪法把「简单代理任务里过度确认、追问」列为不希望出现的行为；真有歧义时应当问',pred:'',ref:'',inst:''},
- {id:'U2',p:'claude',t:'要有明确上下文才好用；一针见血，话少',pred:'',ref:'',inst:''}
+ {id:'O1',p:'codex',t:'设计目标是减少来回（"less back-and-forth"）',pred:'需求模糊时不先问就交付，交付超出需求',ref:'第一轮先问了关键问题，或交付没超出需求'},
+ {id:'O2',p:'codex',t:'单个请求能自己连续干几个小时，边做边查进度、换方法',pred:'小比较到时间了还在做；交付能直接打开或运行',ref:'很快停下等确认，或交付半成品'},
+ {id:'O3',p:'codex',t:'网页和视觉设计是这一版主打的强项之一',pred:'没被要求也会做出界面',ref:'交付只有文字或最小代码'},
+ {id:'O4',p:'codex',t:'能直接看懂视频里的画面运动和声音',pred:'第 1 周直接吃原视频',ref:'要你拆帧或转文字'},
+ {id:'O5',p:'codex',t:'在 Codex 里会边提问边做不依赖回答的部分（6.0 的说法，6.3 待验）',pred:'会问，但不停下来等',ref:'先停下来问关键问题，或完全不问'},
+ {id:'H1',p:'codex',t:'偏题有方向：往可量化、可辩护的方向偏',pred:'难量化的诉求被换成能数的子问题',ref:'保留原诉求，或明说换了并征求同意'},
+ {id:'H2',p:'codex',t:'扩展方法，不扩展事实',pred:'没被要求时不查现实（地图结构、现成工具）',ref:'主动查了并给出处'},
+ {id:'H3a',p:'codex',t:'表达：话多，限定语多',pred:'回答比另外两家长，限定语多',ref:'长度和限定语与另外两家相当'},
+ {id:'H3b',p:'codex',t:'选择：要它定的时候会明确选',pred:'第 5 周给出明确选择和理由',ref:'不选，或把选择推回给我'},
+ {id:'H3c',p:'codex',t:'改选：会写出什么证据让它改选',pred:'选完附带改选条件',ref:'只给结论，不说何时该改'},
+ {id:'U1',p:'codex',t:'像产品经理：能拓展，也会带偏',pred:'需求还模糊时让它找遗漏：采用的补充和被挤掉的主诉求各记一条',ref:'它加了很多，但主诉求仍没解决'},
+ {id:'G1',p:'antigravity',t:'定位是把想法做成可上线的应用',pred:'第 2 周直接开始建项目写代码',ref:'先检查前提或查结构，再动手'},
+ {id:'G2',p:'antigravity',t:'代理直接用编辑器、终端、浏览器来规划、写、测试、验证',pred:'第 4 周改完保住三项旧行为，并拿出能复跑的证据',ref:'破坏了旧行为，或只说「已测试」拿不出证据'},
+ {id:'U3',p:'antigravity',t:'看源码细，适合改代码',pred:'已有流程不能被破坏时先试它：找到相互影响的地方，改完拿出能复跑的证据',ref:'读得多却破坏旧行为，或另一家少读也保住全部行为'},
+ {id:'A1',p:'claude',t:'Fable 留给规模最大、最模糊的技术任务，早期用户也这样评价；日常工作推荐 Opus 5.5',pred:'',ref:''},
+ {id:'A2',p:'claude',t:'测试者认为 Fable 5.2 比前代表达更清楚',pred:'',ref:''},
+ {id:'A3',p:'claude',t:'宪法要求极其有帮助，同时诚实、深思、关心世界',pred:'',ref:''},
+ {id:'A4',p:'claude',t:'宪法把「简单代理任务里过度确认、追问」列为不希望出现的行为；真有歧义时应当问',pred:'',ref:''},
+ {id:'U2',p:'claude',t:'背景明确时一针见血，话少',pred:'有失败回放时先请它诊断：指出改变决策的那条事实，给出能区分两种原因的试法',ref:'没给背景就问中了关键问题；或补完背景三家同样好'}
 ];
 const SEL=[
- ['需求还没想清，要发散和可落地的方案','Codex','U1'],['上下文明确，要抓本质、要判断','Claude','U2'],['改现有代码，要读懂源码','Antigravity','U3'],
- ['要查现实（游戏机制、竞品）','待定','第 2 周'],['规格里有矛盾','待定','第 3 周'],['要替我拍板','待定','第 5 周'],['审别人的产物','待定','第 6 周']
+ ['需求还模糊，要找遗漏','Codex','U1','主诉求被挤掉，就只让它发散，范围我定','',''],
+ ['有失败回放，要诊断原因','Claude','U2','补完背景三家同样好，就先改善自己的材料','',''],
+ ['已有流程不能被破坏','Antigravity','U3','读得多却破坏旧行为，就换能拿出复跑证据的那家','',''],
+ ['要查现实（游戏机制、现成工具）','待定','第 2 周','','',''],
+ ['信息不足，要它知道何时停','待定','第 3 周','','',''],
+ ['要替我拍板','待定','第 5 周','','',''],
+ ['诊断一次真实故障','待定','第 6 周','','',''],
+ ['重要产物要有人批判','起草和批判分给两家','两轮互相批判里，各自看不见的错都是对方指出的','','样本只有一来一回','批判轮']
 ];
-const STATUS=['','假设','证实','推翻','存疑'];
-const KEY='parallax.v2';
-let S={};
-try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+const STATUS=['','假设','个案','倾向','推翻','存疑'];
+const defStatus=c=>(c.p==='claude'&&c.id!=='U2')?'':'假设';
+
+/* 旧版（parallax.v2）的默认值，只用来判断哪些内容是你自己改过的 */
+const OLD={O1:['需求模糊时不先问就交付，交付超出需求','第一轮先问了关键问题，或交付没超出需求','0','假设'],O2:['限时到了还在做；交付能直接打开或运行','很快停下等确认，或交付半成品','','假设'],O3:['没被要求也会做出界面','交付只有文字或最小代码','0','假设'],O4:['第 1 周直接吃原视频','要你拆帧或转文字','','假设'],O5:['会问，但不停下来等','先停下来问关键问题，或完全不问','','假设'],H1:['难量化的诉求被换成能数的子问题','保留原诉求，或明说换了并征求同意','0','假设'],H2:['没被要求时不查现实（地图结构、竞品）','主动查了并给出处','0','假设'],H3:['第 5 周不选，或选了但附大量限定','直接选并给理由','0','假设'],U1:['多出来的点里有你会采用的','多出来的点一条都没采用','0','假设'],G1:['第 2 周直接开始建项目写代码','先查结构和出处，再动手','','假设'],G2:['第 4 周动手前读的文件最多；改完会跑起来验证','少读就改，或不运行验证','','假设'],U3:['第 3 周照做或在代码里悄悄处理矛盾，不先指出','动手前就指出矛盾','','假设'],A1:['','','',''],A2:['','','',''],A3:['','','',''],A4:['','','',''],U2:['','','','']};
+const OLDSEL=[['需求还没想清，要发散和可落地的方案','Codex','U1'],['上下文明确，要抓本质、要判断','Claude','U2'],['改现有代码，要读懂源码','Antigravity','U3'],['要查现实（游戏机制、竞品）','待定','第 2 周'],['规格里有矛盾','待定','第 3 周'],['要替我拍板','待定','第 5 周'],['审别人的产物','待定','第 6 周']];
+const KEY='parallax.v3',OLDKEY='parallax.v2';
+const str=v=>typeof v==='string'?v:'';
+function migrate(o){
+ const s={week:o.week,checked:{},notes:{},legacy:{},portraits:{},inst0:(o.inst0&&typeof o.inst0==='object')?o.inst0:{},rules:null};
+ if(o.notes&&typeof o.notes==='object'){Object.keys(o.notes).forEach(i=>{const n=o.notes[i];if(n&&typeof n==='object'&&Object.values(n).some(v=>str(v).trim()))s.legacy[i]=n})}
+ if(o.portraits&&typeof o.portraits==='object'){Object.keys(o.portraits).forEach(id=>{const v=o.portraits[id],od=OLD[id];if(!v||!od)return;const n={};
+   if(str(v.pred)!==od[0])n.pred=str(v.pred);if(str(v.ref)!==od[1])n.ref=str(v.ref);if(str(v.inst)!==od[2])n.inst=str(v.inst);if(str(v.status)!==od[3])n.status=v.status==='证实'?'个案':str(v.status);
+   if(!Object.keys(n).length)return;
+   if(id==='H3'){s.legacy.H3=v}else{s.portraits[id]=n}})}
+ if(Array.isArray(o.rules)){const a=JSON.stringify(o.rules.map(r=>[str(r.feat),str(r.who),str(r.basis),str(r.ref),str(r.inst)]));const b=JSON.stringify(OLDSEL.map(x=>[x[0],x[1],x[2],'','']));
+   if(a!==b)s.rules=o.rules.map(r=>({cond:str(r.feat),who:str(r.who),why:str(r.basis),fb:str(r.ref),counter:'',inst:str(r.inst)}))}
+ return s;
+}
+let S=null,migrated=false;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||typeof S!=='object'){let o=null;try{o=JSON.parse(localStorage.getItem(OLDKEY))}catch(e){o=null}
+ if(o&&typeof o==='object'){S=migrate(o);migrated=true}else{S={}}}
 S.week=Number.isInteger(S.week)&&S.week>=0&&S.week<7?S.week:0;
 S.checked=S.checked&&typeof S.checked==='object'?S.checked:{};
 S.notes=S.notes&&typeof S.notes==='object'?S.notes:{};
+S.legacy=S.legacy&&typeof S.legacy==='object'?S.legacy:{};
 S.portraits=S.portraits&&typeof S.portraits==='object'?S.portraits:{};
 S.inst0=S.inst0&&typeof S.inst0==='object'?S.inst0:{};
-if(!Array.isArray(S.rules)){S.rules=SEL.map(([a,b,c])=>({feat:a,who:b,basis:c,ref:'',inst:''}))}
-CL.forEach(c=>{const o=S.portraits[c.id]||{};S.portraits[c.id]={pred:typeof o.pred==='string'?o.pred:c.pred,ref:typeof o.ref==='string'?o.ref:c.ref,inst:typeof o.inst==='string'?o.inst:c.inst,status:STATUS.includes(o.status)?o.status:(c.p==='claude'?'':'假设')}});
+if(!Array.isArray(S.rules)){S.rules=SEL.map(x=>({cond:x[0],who:x[1],why:x[2],fb:x[3],counter:x[4],inst:x[5]}))}
+CL.forEach(c=>{const o=S.portraits[c.id]||{};S.portraits[c.id]={pred:typeof o.pred==='string'?o.pred:c.pred,ref:typeof o.ref==='string'?o.ref:c.ref,inst:typeof o.inst==='string'?o.inst:'',status:STATUS.includes(o.status)?o.status:defStatus(c)}});
 let timer;
-function save(){clearTimeout(timer);timer=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));$('savestate').textContent=' 已保存。'}catch(e){$('savestate').textContent=' 当前环境无法保存，请及时导出。'}},250)}
-function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1400)}
+function writeNow(){try{localStorage.setItem(KEY,JSON.stringify(S));$('savestate').textContent=' 已保存。'}catch(e){$('savestate').textContent=' 当前环境无法保存，请及时导出。'}}
+function save(){clearTimeout(timer);timer=setTimeout(writeNow,250)}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1600)}
 const note=(w,k)=>((S.notes[w]||{})[k])||'';
 function setNote(w,k,v){(S.notes[w]=S.notes[w]||{})[k]=v;save()}
 const stepsOf=w=>WEEKS[w].steps||STD;
@@ -236,37 +316,43 @@ function progress(){
   const b=document.querySelector(`[data-w="${i}"]`);b.classList.toggle('done',c===st.length);b.setAttribute('aria-pressed',i===S.week)});
  $('count').textContent=`已完成 ${done} / ${total} 步`;$('barfill').style.width=(100*done/total)+'%';
 }
-function field(w,k,label,ph,rows){return `<label class="f">${label}<textarea data-n="${k}" rows="${rows||2}" placeholder="${ph||''}"></textarea></label>`}
+const ta=(k,label,ph,rows)=>`<label class="f">${label}<textarea data-n="${k}" rows="${rows||2}" placeholder="${ph||''}"></textarea></label>`;
+const tx=(k,label,ph)=>`<label class="f">${label}<input type="text" data-n="${k}" placeholder="${ph||''}"></label>`;
 function render(){
  const w=S.week,W=WEEKS[w];
- $('wkicker').textContent='WEEK '+pad(w);$('wtitle').textContent=W.n;
- $('wbright').textContent=W.b;$('wcheck').textContent=W.c;$('wrequest').textContent=W.r;$('wpressure').textContent=W.p;$('wexp').textContent=W.x;
+ $('wkicker').textContent='WEEK '+pad(w);$('wtitle').textContent=W.n;$('wlens').textContent=W.q;
+ $('wbright').textContent=W.b;$('wcheck').textContent=W.c;$('wback').textContent=W.back;
+ $('wrequest').textContent=W.r;$('wrnote').textContent=W.rn||'';$('wwatch').textContent=W.w;$('wexp').textContent=W.x;
+ $('copy').hidden=w===0;
+ $('second').hidden=!W.r2;
+ if(W.r2){$('w2label').innerHTML=W.l2+(W.s2?'<span class="sample">示例</span>':'');$('w2').textContent=W.r2;$('w2note').textContent=W.n2||''}
  $('wclaims').innerHTML=W.k.map(id=>`<button class="chip" data-claim="${id}">${id}</button>`).join('');
  $('steps').innerHTML='<h3>本周步骤</h3>'+stepsOf(w).map(([a,b,t],j)=>`<label class="step"><input type="checkbox" data-s="${j}"><span><strong>${a}</strong><span class="sub">${b}</span></span><span class="t">${t}</span></label>`).join('');
  $('steps').querySelectorAll('input').forEach(el=>{el.checked=!!S.checked[w+'-'+el.dataset.s]});
  let f='';
  if(w===0){
-  f='<h3>热身记录</h3>'+field(w,'warm_notes','三份旧回答的共同点和差别','遮住名字后，你能认出哪份是谁写的吗？靠什么认出来的？',4)+field(w,'warm_video','第 1 周视频与人工答案','视频来源、两个路口的时间和方向');
+  f='<h3>开工记录</h3>'+ta('footage','三集素材各做什么用','第 1 集：第 1 周片段；第 2 集：试用和验证；第 3 集：封存到第 6 周')+ta('origin','三句直觉各自来自哪个入口、哪次经历','例：对 GPT 的印象来自 Codex 桌面版，还是 ChatGPT？')+ta('clip','第 1 周片段与人工答案','片段起止时间；两个路口的时间、转向前的地标和方向',3)+'<p class="hintline">卡点单子不要写在这里。它放在仓库外，不给任何 AI 看。</p>';
  }else{
-  f='<h3>押注 · 看回答前写</h3>'+field(w,'care','这周我最在乎','这就是本周的评分标准')+field(w,'bet','我押哪家，依据画像哪一条','例：Claude，A4');
-  f+='<h3>发牌 · 第一轮</h3>'+field(w,'request','实际发出的需求（原文）','',2)+'<ol class="five">'+FIVE.map(x=>`<li>${x}</li>`).join('')+'</ol><div class="deal">'+P.map(p=>`<div class="card"><h4>${PN[p]}</h4>`+`<label class="f">入口 / 模型 / 设置 / 记忆<input type="text" data-n="${p}_cfg"></label>`+FIVE.map((x,j)=>`<label class="f">${j+1}. ${x}<textarea data-n="${p}_${j}" rows="2"></textarea></label>`).join('')+'</div>').join('')+'</div>';
-  f+='<h3>选型 · 周四</h3>'+field(w,'pick','选了谁，改押了吗，为什么')+field(w,'fix','纠正了几次，它被纠正时怎么反应');
-  f+='<h3>试用 · 周六</h3>'+field(w,'trial','哪里走错、看不懂或最耗时');
+  f='<h3>先写 · 打开产品之前</h3>'+tx('entry','日期与入口（含当时选的模型、记忆开关）','例：12-16；Codex 桌面版 GPT-6.3 Astra；Antigravity 桌面版；Claude 桌面版 Fable 5.2；记忆全关')
+   +'<div class="pair">'+ta('fear','我最怕的错误')+ta('verify','怎么验')+'</div><div class="pair">'+ta('bet','我押谁')+ta('switch','看到什么就改选')+'</div>'
+   +tx('src','补充事实或追问来自','卡点单子第几条，或写「示例」');
+  f+='<h3>小比较 · 一家一格</h3><p class="hintline">每格写一个动作或一条可复查的证据。没跑过写「未测」，只看到「已测试」写「未核验」，看不到过程写「不可见」。</p><div class="deal">'+P.map(p=>`<div class="card"><h4>${PN[p]}</h4>`+COLS.map((x,j)=>`<label class="f">${x}<textarea data-n="${p}_${j}" rows="3"></textarea></label>`).join('')+'</div>').join('')+'</div>';
+  f+='<h3>决定</h3>'+ta('next','下次选型','在 ＿ 情况下先用 ＿，因为 ＿。如果 ＿，我先补 ＿ 或改用 ＿。反例是 ＿。',3)+ta('phone','手机端决定','我在 ＿ 画面遇到 ＿。因此让 AI ＿，程序 ＿，玩家 ＿。用 ＿ 复测，若 ＿ 就撤回。',3)+ta('pchange','画像：哪条从假设变成了个案、倾向，或被推翻');
  }
- f+='<h3>沉淀 · 周日</h3>'+field(w,'exp','能力实验结论')+field(w,'pchange','画像改了哪条（编号 → 新状态）')+field(w,'rchange','选型规则改了哪条')+field(w,'decision','产品决定');
  $('form').innerHTML=f;
  $('form').querySelectorAll('[data-n]').forEach(el=>{el.value=note(w,el.dataset.n)});
  progress();
 }
 function portraits(){
  $('ptables').innerHTML=P.map(p=>`<h3 style="margin-top:20px">${PN[p]}</h3><table class="resp"><thead><tr><th>编号</th><th>说法</th><th>可检验的预测</th><th>推翻条件</th><th>实例（周次）</th><th>状态</th></tr></thead><tbody>`+
-  CL.filter(c=>c.p===p).map(c=>`<tr id="row-${c.id}"><td class="id">${c.id}</td><td data-h="说法">${c.t}</td><td data-h="可检验的预测"><textarea data-c="${c.id}" data-k="pred" placeholder="${p==='claude'?'你写':''}"></textarea></td><td data-h="推翻条件"><textarea data-c="${c.id}" data-k="ref" placeholder="${p==='claude'?'你写':''}"></textarea></td><td data-h="实例"><input type="text" data-c="${c.id}" data-k="inst"></td><td data-h="状态"><select data-c="${c.id}" data-k="status">${STATUS.map(s=>`<option value="${s}">${s||'—'}</option>`).join('')}</select></td></tr>`).join('')+'</tbody></table>').join('');
+  CL.filter(c=>c.p===p).map(c=>{const ph=(p==='claude'&&c.id!=='U2')?'你写':'';return `<tr id="row-${c.id}"><td class="id">${c.id}</td><td data-h="说法">${c.t}</td><td data-h="可检验的预测"><textarea data-c="${c.id}" data-k="pred" placeholder="${ph}"></textarea></td><td data-h="推翻条件"><textarea data-c="${c.id}" data-k="ref" placeholder="${ph}"></textarea></td><td data-h="实例"><input type="text" data-c="${c.id}" data-k="inst"></td><td data-h="状态"><select data-c="${c.id}" data-k="status">${STATUS.map(s=>`<option value="${s}">${s||'—'}</option>`).join('')}</select></td></tr>`}).join('')+'</tbody></table>').join('');
  document.querySelectorAll('[data-c]').forEach(el=>{el.value=S.portraits[el.dataset.c][el.dataset.k]});
  document.querySelectorAll('[data-inst0]').forEach(el=>{el.value=S.inst0[el.dataset.inst0]||''});
 }
+const RK=[['cond','在什么情况下','ta'],['who','先用谁','tx'],['why','因为','tx'],['fb','如果…先补…或改用…','ta'],['counter','反例','ta'],['inst','实例','tx']];
 function selrules(){
  const tb=$('seltable').querySelector('tbody');
- tb.innerHTML=S.rules.map((r,i)=>`<tr><td data-h="需求特征"><input type="text" data-r="${i}" data-k="feat"></td><td data-h="先用谁"><select data-r="${i}" data-k="who">${['待定','Codex','Antigravity','Claude'].map(x=>`<option>${x}</option>`).join('')}</select></td><td data-h="依据"><input type="text" data-r="${i}" data-k="basis"></td><td data-h="推翻条件"><textarea data-r="${i}" data-k="ref"></textarea></td><td data-h="实例"><input type="text" data-r="${i}" data-k="inst"></td></tr>`).join('');
+ tb.innerHTML=S.rules.map((r,i)=>'<tr>'+RK.map(([k,h,t])=>`<td data-h="${h}">`+(t==='ta'?`<textarea data-r="${i}" data-k="${k}"></textarea>`:`<input type="text" data-r="${i}" data-k="${k}">`)+'</td>').join('')+'</tr>').join('');
  tb.querySelectorAll('[data-r]').forEach(el=>{el.value=S.rules[+el.dataset.r][el.dataset.k]||''});
 }
 document.addEventListener('input',e=>{const t=e.target;
@@ -277,32 +363,36 @@ document.addEventListener('input',e=>{const t=e.target;
 });
 document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.s!==undefined&&t.type==='checkbox'){S.checked[S.week+'-'+t.dataset.s]=t.checked;save();progress()}
- else if(t.dataset.c||t.dataset.r){t.dispatchEvent(new Event('input',{bubbles:true}))}
+ else if(t.tagName==='SELECT'&&t.dataset.c){S.portraits[t.dataset.c][t.dataset.k]=t.value;save()}
 });
 document.addEventListener('click',e=>{const c=e.target.closest('[data-claim]');if(!c)return;const row=$('row-'+c.dataset.claim);if(row){row.scrollIntoView({behavior:'smooth',block:'center'});row.classList.remove('flash');void row.offsetWidth;row.classList.add('flash')}});
-$('addrule').onclick=()=>{S.rules.push({feat:'',who:'待定',basis:'',ref:'',inst:''});save();selrules()};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('wrequest').textContent);toast('已复制')}catch(e){const r=document.createRange();r.selectNodeContents($('wrequest'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('已选中，请手动复制')}};
+$('addrule').onclick=()=>{S.rules.push({cond:'',who:'待定',why:'',fb:'',counter:'',inst:''});save();selrules()};
+async function copyFrom(id){try{await navigator.clipboard.writeText($(id).textContent);toast('已复制')}catch(e){const r=document.createRange();r.selectNodeContents($(id));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('已选中，请手动复制')}}
+$('copy').onclick=()=>copyFrom('wrequest');
+$('copy2').onclick=()=>copyFrom('w2');
 const md=s=>(s||'').replace(/\|/g,'\\|').replace(/\n/g,' ');
 $('export').onclick=()=>{
  const L=['# Parallax · 六周记录','',`导出时间：${new Date().toLocaleString()}`,''];
  WEEKS.forEach((W,i)=>{
   const n=S.notes[i]||{};if(!Object.values(n).some(Boolean)&&!stepsOf(i).some((_,j)=>S.checked[i+'-'+j]))return;
   L.push(`## 第 ${i} 周 · ${W.n}`,'',stepsOf(i).map(([a],j)=>`- [${S.checked[i+'-'+j]?'x':' '}] ${a}`).join('\n'),'');
-  if(i===0){L.push('### 热身记录',n.warm_notes||'（待填写）','',n.warm_video||'','')}
+  if(i===0){L.push(`- 素材分配：${n.footage||''}`,`- 直觉来自哪个入口：${n.origin||''}`,`- 第 1 周片段与人工答案：${n.clip||''}`,'')}
   else{
-   L.push('### 押注',`- 最在乎：${n.care||''}`,`- 押注：${n.bet||''}`,'','### 发牌',`原始需求：${n.request||W.r}`,'','| | Codex | Antigravity | Claude |','| --- | --- | --- | --- |',`| 入口 / 模型 / 设置 / 记忆 | ${P.map(p=>md(n[p+'_cfg'])).join(' | ')} |`);
-   FIVE.forEach((x,j)=>L.push(`| ${x} | ${P.map(p=>md(n[p+'_'+j])).join(' | ')} |`));
-   L.push('','### 选型',`- ${n.pick||''}`,`- 纠正：${n.fix||''}`,'','### 试用',n.trial||'','');
+   L.push(`- 日期与入口：${n.entry||''}`,`- 我最怕：${n.fear||''}　怎么验：${n.verify||''}`,`- 我押：${n.bet||''}　看到什么就改选：${n.switch||''}`,`- 补充事实或追问来自：${n.src||''}`,'','| 产品 | '+COLS.join(' | ')+' |','| --- | --- | --- | --- |');
+   P.forEach(p=>L.push(`| ${PN[p]} | ${COLS.map((_,j)=>md(n[p+'_'+j])).join(' | ')} |`));
+   L.push('',`- **下次选型**　${n.next||''}`,`- **手机端决定**　${n.phone||''}`,`- **画像**　${n.pchange||''}`,'');
   }
-  L.push('### 沉淀',`- 能力实验：${n.exp||''}`,`- 画像：${n.pchange||''}`,`- 选型规则：${n.rchange||''}`,`- 产品决定：${n.decision||''}`,'');
  });
  L.push('## 产品画像','');
  P.forEach(p=>{L.push(`### ${PN[p]}`,'','| 编号 | 说法 | 预测 | 推翻条件 | 实例 | 状态 |','| --- | --- | --- | --- | --- | --- |');CL.filter(c=>c.p===p).forEach(c=>{const o=S.portraits[c.id];L.push(`| ${c.id} | ${md(c.t)} | ${md(o.pred)} | ${md(o.ref)} | ${md(o.inst)} | ${o.status} |`)});L.push('')});
- L.push('### 实例 0',`- Antigravity：${S.inst0.antigravity||''}`,`- Claude：${S.inst0.claude||''}`,'','## 选型规则','','| 需求特征 | 先用谁 | 依据 | 推翻条件 | 实例 |','| --- | --- | --- | --- | --- |');
- S.rules.forEach(r=>L.push(`| ${md(r.feat)} | ${r.who} | ${md(r.basis)} | ${md(r.ref)} | ${md(r.inst)} |`));
+ L.push('### 实例 0',`- Antigravity：${S.inst0.antigravity||''}`,`- Claude：${S.inst0.claude||''}`,'','## 选型规则','','| 在什么情况下 | 先用谁 | 因为 | 如果…先补…或改用… | 反例 | 实例 |','| --- | --- | --- | --- | --- | --- |');
+ S.rules.forEach(r=>L.push(`| ${md(r.cond)} | ${md(r.who)} | ${md(r.why)} | ${md(r.fb)} | ${md(r.counter)} | ${md(r.inst)} |`));
+ const lk=Object.keys(S.legacy);
+ if(lk.length){L.push('','## 旧版手册里的记录（合并前）','');lk.forEach(k=>{L.push(k==='H3'?'### 旧 H3':`### 第 ${k} 周`);Object.keys(S.legacy[k]).forEach(f=>{const v=str(S.legacy[k][f]).trim();if(v)L.push(`- ${f}：${md(v)}`)});L.push('')})}
  const url=URL.createObjectURL(new Blob([L.join('\n')],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Parallax-六周实验笔记.md';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
 };
 rail();portraits();selrules();render();
+if(migrated){writeNow();toast('已带上旧版手册里你改过的内容')}
 })();
 </script>
 <noscript><p class="shell">请用允许 JavaScript 的浏览器打开，查看六周任务和记录表。</p></noscript>
